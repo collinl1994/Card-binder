@@ -785,9 +785,8 @@
         </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
-        <button id="deleteCardBtn" class="btn-danger">刪除此卡位</button>
-        <button id="saveCardBtn" class="btn-primary">儲存變更</button>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button id="saveCardBtn" class="btn-primary" style="min-width:120px;">儲存變更</button>
       </div>
     </div>
   </div>
@@ -1108,8 +1107,8 @@
             自動略過已拍完雙面的卡位
           </label>
           <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
-            <input id="bulkUseCropper" type="checkbox" />
-            每張拍完進入四角拉正
+            <input id="bulkUseCropper" type="checkbox" checked />
+            每張拍完直接進入四角拉正
           </label>
         </div>
         <span id="bulkSessionCount">本次已掃：0 面</span>
@@ -1356,7 +1355,7 @@
         }
       }
 
-      function compressFileToCardBlob(file, maxW = 540, maxH = 754) {
+      function compressFileToCardBlob(file, maxW = 900, maxH = 1257) {
         return new Promise((resolve, reject) => {
           const url = URL.createObjectURL(file);
           const img = new Image();
@@ -1373,7 +1372,7 @@
             const dw = img.width * scale;
             const dh = img.height * scale;
             ctx.drawImage(img, (maxW - dw) / 2, (maxH - dh) / 2, dw, dh);
-            const blob = await canvasToCompactBlob(canvas, 0.78);
+            const blob = await canvasToCompactBlob(canvas, 0.88);
             resolve(blob);
           };
           img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load failed')); };
@@ -1860,7 +1859,7 @@
 
       function rebuildCropWorkingImage() {
         if (!cropOrigImg) return;
-        const maxDim = 1600;
+        const maxDim = 2400;
         const scale = Math.min(maxDim / cropOrigImg.width, maxDim / cropOrigImg.height, 1);
         const rw = Math.round(cropOrigImg.width * scale);
         const rh = Math.round(cropOrigImg.height * scale);
@@ -2062,8 +2061,8 @@
           x: (pt.x / cropCanvas.width) * sw,
           y: (pt.y / cropCanvas.height) * sh
         }));
-        const warped = warpCellToCanvas(srcData, sw, sh, quadImgPts, 0, 1, 0, 1, 540, 754);
-        return canvasToCompactBlob(warped, 0.80);
+        const warped = warpCellToCanvas(srcData, sw, sh, quadImgPts, 0, 1, 0, 1, 900, 1257);
+        return canvasToCompactBlob(warped, 0.88);
       }
 
       $('cropRotateBtn').addEventListener('click', () => {
@@ -2357,7 +2356,7 @@
         await new Promise((r) => setTimeout(r, 20));
 
         // Downscale source image to <= 1800px for fast warp on iPhone
-        const maxDim = 1800;
+        const maxDim = 2400;
         const workScale = Math.min(maxDim / slicerImg.width, maxDim / slicerImg.height, 1);
         const sw = Math.round(slicerImg.width * workScale);
         const sh = Math.round(slicerImg.height * workScale);
@@ -2396,8 +2395,8 @@
             const reversePhotoCols = side === 'front' ? !!appState.rtlOrder : !appState.rtlOrder;
             const targetCol = reversePhotoCols ? (2 - col) : col;
             const targetCard = binder.cards[startIdx + row * 3 + targetCol];
-            const cardCanvas = warpCellToCanvas(srcData, sw, sh, quadPts, cellU0, cellU1, cellV0, cellV1, 540, 754);
-            const blob = await canvasToCompactBlob(cardCanvas, 0.78);
+            const cardCanvas = warpCellToCanvas(srcData, sw, sh, quadPts, cellU0, cellU1, cellV0, cellV1, 900, 1257);
+            const blob = await canvasToCompactBlob(cardCanvas, 0.88);
             await putImageBlob(cardImgKey(targetCard.id, side), blob);
             if (side === 'front') targetCard.hasFront = true;
             else targetCard.hasBack = true;
@@ -2454,7 +2453,7 @@
             const img = new Image();
             img.onload = async () => {
               if (isObjUrl) URL.revokeObjectURL(imgSrc);
-              const maxSide = 600;
+              const maxSide = 900;
               const scale = Math.min(maxSide / img.width, maxSide / img.height, 1);
               const w = Math.max(1, Math.round(img.width * scale));
               const h = Math.max(1, Math.round(img.height * scale));
@@ -2465,7 +2464,7 @@
               ctx.fillStyle = '#0d1016';
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
-              resolve(await canvasToCompactBlob(canvas, 0.84));
+              resolve(await canvasToCompactBlob(canvas, 0.88));
             };
             img.onerror = () => {
               if (isObjUrl) {
@@ -2846,16 +2845,7 @@
         showToast('已儲存卡位資料');
       });
 
-      $('deleteCardBtn').addEventListener('click', async () => {
-        const binder = getActiveBinder();
-        if (!binder) return;
-        await deleteImageBlob(cardImgKey(editingCardId, 'front'));
-        await deleteImageBlob(cardImgKey(editingCardId, 'back'));
-        binder.cards = binder.cards.filter((x) => x.id !== editingCardId);
-        $('cardModal').classList.remove('open');
-        persistAndRender();
-        showToast('已刪除該卡位');
-      });
+
 
       // New Binder Modal
       $('newBinderBtn').addEventListener('click', () => $('newBinderModal').classList.add('open'));
@@ -3143,7 +3133,7 @@
         }
         try {
           liveStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1780 } },
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 2560 } },
             audio: false
           });
           $('bulkVideo').srcObject = liveStream;
@@ -3242,10 +3232,17 @@
         await renderBulkScanUI();
       }
 
-      function captureLiveVideoFrameBlob() {
+      function captureLiveVideoFrameBlob(fullFrame = false) {
         const video = $('bulkVideo');
-        const vw = video.videoWidth || 640;
-        const vh = video.videoHeight || 880;
+        const vw = video.videoWidth || 1080;
+        const vh = video.videoHeight || 1500;
+        const out = document.createElement('canvas');
+        if (fullFrame) {
+          out.width = vw;
+          out.height = vh;
+          out.getContext('2d').drawImage(video, 0, 0, vw, vh);
+          return canvasToCompactBlob(out, 0.92);
+        }
         // Crop central 84% (matching the 8% inset yellow guide box) at 63:88 aspect
         const targetRatio = 63 / 88;
         let cropW = vw * 0.84;
@@ -3256,11 +3253,10 @@
         }
         const sx = (vw - cropW) / 2;
         const sy = (vh - cropH) / 2;
-        const out = document.createElement('canvas');
-        out.width = 540;
-        out.height = 754;
-        out.getContext('2d').drawImage(video, sx, sy, cropW, cropH, 0, 0, 540, 754);
-        return canvasToCompactBlob(out, 0.78);
+        out.width = 900;
+        out.height = 1257;
+        out.getContext('2d').drawImage(video, sx, sy, cropW, cropH, 0, 0, 900, 1257);
+        return canvasToCompactBlob(out, 0.88);
       }
 
       $('bulkScanBtn').addEventListener('click', async () => {
@@ -3299,8 +3295,13 @@
 
       $('bulkShutterBtn').addEventListener('click', async () => {
         if (liveStream) {
-          const blob = await captureLiveVideoFrameBlob();
-          await saveBulkBlobAndAdvance(blob);
+          if ($('bulkUseCropper').checked) {
+            const fullBlob = await captureLiveVideoFrameBlob(true);
+            openCropper(fullBlob, bulkSide, true);
+          } else {
+            const blob = await captureLiveVideoFrameBlob(false);
+            await saveBulkBlobAndAdvance(blob);
+          }
         } else {
           $('bulkCamInput').value = '';
           $('bulkCamInput').click();
@@ -3315,7 +3316,7 @@
           return;
         }
         try {
-          const blob = await compressFileToCardBlob(file, 540, 754);
+          const blob = await compressFileToCardBlob(file, 900, 1257);
           await saveBulkBlobAndAdvance(blob);
         } catch {
           showToast('讀取照片失敗，請重拍');
