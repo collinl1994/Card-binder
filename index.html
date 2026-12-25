@@ -387,11 +387,12 @@
 
     /* Cropper & 3x3 Slicer */
     .crop-wrap {
-      position: relative; width: 100%; max-width: 320px; aspect-ratio: 63 / 88;
-      margin: 0 auto 12px; background: #050608; border: 2px solid var(--accent);
+      position: relative; width: 100%; max-height: 410px;
+      margin: 0 auto 10px; background: #050608; border: 1px solid var(--border);
       border-radius: 10px; overflow: hidden; touch-action: none;
+      display: flex; align-items: center; justify-content: center;
     }
-    .crop-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    .crop-canvas { max-width: 100%; max-height: 410px; display: block; cursor: crosshair; touch-action: none; }
     .crop-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 
     .slicer-wrap {
@@ -791,28 +792,24 @@
     </div>
   </div>
 
-  <!-- Single-Card Cropper Modal -->
+  <!-- Single-Card 4-Corner Perspective Cropper Modal -->
   <div id="cropModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title" id="cropModalTitle">裁切卡片（63×88mm 比例）</h3>
+        <h3 class="modal-title" id="cropModalTitle">拖拉四角拉正卡片（63×88mm）</h3>
         <button class="icon-btn" id="cancelCropBtn">取消</button>
       </div>
       <div class="crop-wrap">
-        <canvas id="cropCanvas" class="crop-canvas" width="420" height="586"></canvas>
+        <canvas id="cropCanvas" class="crop-canvas" width="400" height="400"></canvas>
       </div>
       <div class="crop-controls">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:12px;color:var(--muted);width:42px;">縮放</span>
-          <input id="cropZoom" type="range" min="0.5" max="3.0" step="0.02" value="1" style="flex:1;" />
-        </div>
         <div style="display:flex;gap:8px;justify-content:space-between;">
           <button id="cropRotateBtn" class="btn-secondary" style="flex:1;">旋轉 90°</button>
-          <button id="cropResetBtn" class="btn-secondary" style="flex:1;">重設位置</button>
-          <button id="confirmCropBtn" class="btn-primary" style="flex:1.4;">套用並存成 Blob</button>
+          <button id="cropResetBtn" class="btn-secondary" style="flex:1;">重設四角</button>
+          <button id="confirmCropBtn" class="btn-primary" style="flex:1.5;">拉正並存入本機</button>
         </div>
       </div>
-      <div class="help-note">系統會自動壓縮為 540×754px（每面約 50–70KB）並以二進位 Blob 單獨存進本機，幾千張也能在 iPhone 流暢翻頁。</div>
+      <div class="help-note">用手指拖動四個紅色圓點對齊卡片四個角（就算斜拍避開反光，系統也會自動透視拉成標準 63×88mm 長方形並壓縮存入本機）。</div>
     </div>
   </div>
 
@@ -1105,10 +1102,16 @@
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:4px;">
-        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
-          <input id="bulkAutoSkipDone" type="checkbox" checked />
-          自動略過已拍完雙面的卡位
-        </label>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input id="bulkAutoSkipDone" type="checkbox" checked />
+            自動略過已拍完雙面的卡位
+          </label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input id="bulkUseCropper" type="checkbox" />
+            每張拍完進入四角拉正
+          </label>
+        </div>
         <span id="bulkSessionCount">本次已掃：0 面</span>
       </div>
 
@@ -1483,15 +1486,13 @@
       let detailViewSide = 'front';
       let pendingScanSide = 'front';
 
-      // Single-card cropper state
-      let cropImg = null;
-      let cropZoom = 1;
+      // Single-card 4-corner perspective cropper state
+      let cropOrigImg = null;
+      let cropWorkingCanvas = null; // holds rotated source image
       let cropRotation = 0;
-      let cropOffsetX = 0;
-      let cropOffsetY = 0;
-      let dragging = false;
-      let dragStartX = 0;
-      let dragStartY = 0;
+      let cropCorners = []; // 4 points in cropCanvas coords: TL, TR, BR, BL
+      let activeCropCorner = -1;
+      let cropReturnToBulk = false;
 
       // 3x3 Slicer state
       let slicerImg = null;
@@ -1857,107 +1858,254 @@
       const cropCanvas = $('cropCanvas');
       const cropCtx = cropCanvas.getContext('2d');
 
-      function openCropper(file, side) {
+      function rebuildCropWorkingImage() {
+        if (!cropOrigImg) return;
+        const maxDim = 1600;
+        const scale = Math.min(maxDim / cropOrigImg.width, maxDim / cropOrigImg.height, 1);
+        const rw = Math.round(cropOrigImg.width * scale);
+        const rh = Math.round(cropOrigImg.height * scale);
+        const swap = (cropRotation % 180) !== 0;
+        const cw = swap ? rh : rw;
+        const ch = swap ? rw : rh;
+
+        const work = document.createElement('canvas');
+        work.width = cw;
+        work.height = ch;
+        const wctx = work.getContext('2d');
+        wctx.translate(cw / 2, ch / 2);
+        wctx.rotate((cropRotation * Math.PI) / 180);
+        wctx.drawImage(cropOrigImg, -rw / 2, -rh / 2, rw, rh);
+        cropWorkingCanvas = work;
+
+        // Size preview canvas cleanly to fit modal without cropping any corner
+        const dispScale = Math.min(440 / cw, 400 / ch, 1);
+        cropCanvas.width = Math.max(180, Math.round(cw * dispScale));
+        cropCanvas.height = Math.max(180, Math.round(ch * dispScale));
+
+        // Initialize 4 corners cleanly around the card area (centered 63:88 rectangle at 80% fit)
+        const targetRatio = 63 / 88;
+        let boxW = cropCanvas.width * 0.78;
+        let boxH = boxW / targetRatio;
+        if (boxH > cropCanvas.height * 0.84) {
+          boxH = cropCanvas.height * 0.84;
+          boxW = boxH * targetRatio;
+        }
+        const x0 = (cropCanvas.width - boxW) / 2;
+        const y0 = (cropCanvas.height - boxH) / 2;
+        cropCorners = [
+          { x: x0, y: y0 },
+          { x: x0 + boxW, y: y0 },
+          { x: x0 + boxW, y: y0 + boxH },
+          { x: x0, y: y0 + boxH }
+        ];
+        drawCropCanvas();
+      }
+
+      function openCropper(fileOrBlob, side, fromBulk = false) {
         pendingScanSide = side;
-        $('cropModalTitle').textContent = `裁切${side === 'front' ? '正面' : '背面'}卡片（63×88mm）`;
-        const url = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          cropImg = img;
-          cropRotation = 0;
-          cropOffsetX = 0;
-          cropOffsetY = 0;
-          const scaleX = cropCanvas.width / img.width;
-          const scaleY = cropCanvas.height / img.height;
-          cropZoom = Math.max(scaleX, scaleY);
-          $('cropZoom').min = (Math.min(scaleX, scaleY) * 0.6).toFixed(2);
-          $('cropZoom').max = (Math.max(scaleX, scaleY) * 3.5).toFixed(2);
-          $('cropZoom').value = cropZoom.toFixed(2);
-          drawCropCanvas();
-          $('cropModal').classList.add('open');
+        cropReturnToBulk = fromBulk;
+        $('cropModalTitle').textContent = `拖拉四角拉正${side === 'front' ? '正面' : '背面'}（63×88mm）`;
+        const loadImg = (srcUrl, isObj) => {
+          const img = new Image();
+          img.onload = () => {
+            if (isObj) URL.revokeObjectURL(srcUrl);
+            cropOrigImg = img;
+            cropRotation = 0;
+            activeCropCorner = -1;
+            rebuildCropWorkingImage();
+            $('cropModal').classList.add('open');
+          };
+          img.onerror = () => {
+            if (isObj) {
+              URL.revokeObjectURL(srcUrl);
+              const r = new FileReader();
+              r.onload = () => loadImg(r.result, false);
+              r.readAsDataURL(fileOrBlob);
+            } else {
+              showToast('讀取圖片失敗');
+            }
+          };
+          img.src = srcUrl;
         };
-        img.src = url;
+        loadImg(URL.createObjectURL(fileOrBlob), true);
       }
 
       function drawCropCanvas() {
-        if (!cropImg) return;
+        if (!cropWorkingCanvas) return;
         const w = cropCanvas.width, h = cropCanvas.height;
         cropCtx.clearRect(0, 0, w, h);
-        cropCtx.fillStyle = '#050608';
-        cropCtx.fillRect(0, 0, w, h);
+        cropCtx.drawImage(cropWorkingCanvas, 0, 0, w, h);
+
+        // Darken outside the selected quad
+        const [tl, tr, br, bl] = cropCorners;
         cropCtx.save();
-        cropCtx.translate(w / 2 + cropOffsetX, h / 2 + cropOffsetY);
-        cropCtx.rotate((cropRotation * Math.PI) / 180);
-        cropCtx.scale(cropZoom, cropZoom);
-        cropCtx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
-        cropCtx.restore();
-        cropCtx.strokeStyle = 'rgba(255,255,255,0.22)';
-        cropCtx.lineWidth = 1;
+        cropCtx.fillStyle = 'rgba(0, 0, 0, 0.52)';
         cropCtx.beginPath();
-        cropCtx.moveTo(w / 3, 0); cropCtx.lineTo(w / 3, h);
-        cropCtx.moveTo((w * 2) / 3, 0); cropCtx.lineTo((w * 2) / 3, h);
-        cropCtx.moveTo(0, h / 3); cropCtx.lineTo(w, h / 3);
-        cropCtx.moveTo(0, (h * 2) / 3); cropCtx.lineTo(w, (h * 2) / 3);
+        cropCtx.rect(0, 0, w, h);
+        cropCtx.moveTo(tl.x, tl.y);
+        cropCtx.lineTo(bl.x, bl.y);
+        cropCtx.lineTo(br.x, br.y);
+        cropCtx.lineTo(tr.x, tr.y);
+        cropCtx.closePath();
+        cropCtx.fill('evenodd');
+        cropCtx.restore();
+
+        // Quad outline
+        cropCtx.strokeStyle = '#e11d48';
+        cropCtx.lineWidth = 2.5;
+        cropCtx.beginPath();
+        cropCtx.moveTo(tl.x, tl.y); cropCtx.lineTo(tr.x, tr.y);
+        cropCtx.lineTo(br.x, br.y); cropCtx.lineTo(bl.x, bl.y);
+        cropCtx.closePath();
         cropCtx.stroke();
+
+        // Subtle alignment crosshairs inside quad
+        cropCtx.strokeStyle = 'rgba(252, 211, 77, 0.45)';
+        cropCtx.lineWidth = 1;
+        for (const t of [0.333, 0.666]) {
+          cropCtx.beginPath();
+          cropCtx.moveTo(tl.x + (tr.x - tl.x) * t, tl.y + (tr.y - tl.y) * t);
+          cropCtx.lineTo(bl.x + (br.x - bl.x) * t, bl.y + (br.y - bl.y) * t);
+          cropCtx.stroke();
+          cropCtx.beginPath();
+          cropCtx.moveTo(tl.x + (bl.x - tl.x) * t, tl.y + (bl.y - tl.y) * t);
+          cropCtx.lineTo(tr.x + (br.x - tr.x) * t, tr.y + (br.y - tr.y) * t);
+          cropCtx.stroke();
+        }
+
+        // Big thumb-friendly corner handles
+        cropCorners.forEach((pt, idx) => {
+          const isAct = idx === activeCropCorner;
+          cropCtx.fillStyle = isAct ? '#fcd34d' : '#e11d48';
+          cropCtx.beginPath();
+          cropCtx.arc(pt.x, pt.y, isAct ? 14 : 11, 0, Math.PI * 2);
+          cropCtx.fill();
+          cropCtx.strokeStyle = '#ffffff';
+          cropCtx.lineWidth = 2.5;
+          cropCtx.stroke();
+        });
+
+        // Corner Magnifier Loupe while dragging so finger doesn't hide the corner
+        if (activeCropCorner >= 0) {
+          const pt = cropCorners[activeCropCorner];
+          const loupeR = 44;
+          const lx = pt.x < w / 2 ? w - loupeR - 12 : loupeR + 12;
+          const ly = loupeR + 12;
+          const sx = (pt.x / w) * cropWorkingCanvas.width;
+          const sy = (pt.y / h) * cropWorkingCanvas.height;
+          const sampleR = 36;
+          cropCtx.save();
+          cropCtx.beginPath();
+          cropCtx.arc(lx, ly, loupeR, 0, Math.PI * 2);
+          cropCtx.clip();
+          cropCtx.fillStyle = '#000';
+          cropCtx.fillRect(lx - loupeR, ly - loupeR, loupeR * 2, loupeR * 2);
+          cropCtx.drawImage(
+            cropWorkingCanvas,
+            sx - sampleR, sy - sampleR, sampleR * 2, sampleR * 2,
+            lx - loupeR, ly - loupeR, loupeR * 2, loupeR * 2
+          );
+          cropCtx.strokeStyle = '#fcd34d';
+          cropCtx.lineWidth = 1.5;
+          cropCtx.beginPath();
+          cropCtx.moveTo(lx - 10, ly); cropCtx.lineTo(lx + 10, ly);
+          cropCtx.moveTo(lx, ly - 10); cropCtx.lineTo(lx, ly + 10);
+          cropCtx.stroke();
+          cropCtx.restore();
+          cropCtx.strokeStyle = '#fff';
+          cropCtx.lineWidth = 2.5;
+          cropCtx.beginPath();
+          cropCtx.arc(lx, ly, loupeR, 0, Math.PI * 2);
+          cropCtx.stroke();
+        }
       }
 
-      async function exportCroppedBlob() {
-        const out = document.createElement('canvas');
-        out.width = 540;
-        out.height = 754;
-        const ctx = out.getContext('2d');
-        const ratio = out.width / cropCanvas.width;
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, out.width, out.height);
-        ctx.save();
-        ctx.translate(out.width / 2 + cropOffsetX * ratio, out.height / 2 + cropOffsetY * ratio);
-        ctx.rotate((cropRotation * Math.PI) / 180);
-        ctx.scale(cropZoom * ratio, cropZoom * ratio);
-        ctx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
-        ctx.restore();
-        return canvasToCompactBlob(out, 0.78);
+      function getCropCanvasPoint(e) {
+        const rect = cropCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * cropCanvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * cropCanvas.height
+        };
       }
 
       cropCanvas.addEventListener('pointerdown', (e) => {
-        cropCanvas.setPointerCapture(e.pointerId);
-        dragging = true;
-        dragStartX = e.clientX - cropOffsetX;
-        dragStartY = e.clientY - cropOffsetY;
+        if (!cropWorkingCanvas) return;
+        const p = getCropCanvasPoint(e);
+        let best = -1, bestDist = 42;
+        cropCorners.forEach((c, idx) => {
+          const d = Math.hypot(c.x - p.x, c.y - p.y);
+          if (d < bestDist) { bestDist = d; best = idx; }
+        });
+        if (best >= 0) {
+          activeCropCorner = best;
+          cropCanvas.setPointerCapture(e.pointerId);
+          drawCropCanvas();
+        }
       });
       cropCanvas.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        cropOffsetX = e.clientX - dragStartX;
-        cropOffsetY = e.clientY - dragStartY;
+        if (activeCropCorner < 0 || !cropWorkingCanvas) return;
+        const p = getCropCanvasPoint(e);
+        cropCorners[activeCropCorner] = {
+          x: Math.max(0, Math.min(cropCanvas.width, p.x)),
+          y: Math.max(0, Math.min(cropCanvas.height, p.y))
+        };
         drawCropCanvas();
       });
-      cropCanvas.addEventListener('pointerup', () => { dragging = false; });
-      cropCanvas.addEventListener('pointercancel', () => { dragging = false; });
+      cropCanvas.addEventListener('pointerup', () => { activeCropCorner = -1; drawCropCanvas(); });
+      cropCanvas.addEventListener('pointercancel', () => { activeCropCorner = -1; drawCropCanvas(); });
 
-      $('cropZoom').addEventListener('input', (e) => { cropZoom = parseFloat(e.target.value); drawCropCanvas(); });
-      $('cropRotateBtn').addEventListener('click', () => { cropRotation = (cropRotation + 90) % 360; drawCropCanvas(); });
-      $('cropResetBtn').addEventListener('click', () => {
-        if (!cropImg) return;
-        cropRotation = 0; cropOffsetX = 0; cropOffsetY = 0;
-        cropZoom = Math.max(cropCanvas.width / cropImg.width, cropCanvas.height / cropImg.height);
-        $('cropZoom').value = cropZoom.toFixed(2);
-        drawCropCanvas();
+      async function exportCroppedBlob() {
+        const sw = cropWorkingCanvas.width;
+        const sh = cropWorkingCanvas.height;
+        const srcData = cropWorkingCanvas.getContext('2d').getImageData(0, 0, sw, sh);
+        const quadImgPts = cropCorners.map((pt) => ({
+          x: (pt.x / cropCanvas.width) * sw,
+          y: (pt.y / cropCanvas.height) * sh
+        }));
+        const warped = warpCellToCanvas(srcData, sw, sh, quadImgPts, 0, 1, 0, 1, 540, 754);
+        return canvasToCompactBlob(warped, 0.80);
+      }
+
+      $('cropRotateBtn').addEventListener('click', () => {
+        cropRotation = (cropRotation + 90) % 360;
+        rebuildCropWorkingImage();
       });
-      $('cancelCropBtn').addEventListener('click', () => $('cropModal').classList.remove('open'));
+      $('cropResetBtn').addEventListener('click', () => {
+        cropRotation = 0;
+        rebuildCropWorkingImage();
+      });
+      $('cancelCropBtn').addEventListener('click', () => {
+        cropReturnToBulk = false;
+        $('cropModal').classList.remove('open');
+      });
       $('confirmCropBtn').addEventListener('click', async () => {
+        if (!cropWorkingCanvas) return;
+        $('confirmCropBtn').disabled = true;
+        $('confirmCropBtn').textContent = '拉正處理中...';
+        await new Promise((r) => setTimeout(r, 16));
+        const blob = await exportCroppedBlob();
+        $('confirmCropBtn').disabled = false;
+        $('confirmCropBtn').textContent = '拉正並存入本機';
+        $('cropModal').classList.remove('open');
+
+        if (cropReturnToBulk) {
+          cropReturnToBulk = false;
+          await saveBulkBlobAndAdvance(blob);
+          return;
+        }
+
         const binder = getActiveBinder();
         const card = binder && binder.cards.find((c) => c.id === editingCardId);
         if (!card) return;
-        const blob = await exportCroppedBlob();
         await putImageBlob(cardImgKey(card.id, pendingScanSide), blob);
         if (pendingScanSide === 'front') card.hasFront = true;
         else card.hasBack = true;
         if (card.status === 'missing') { card.status = 'owned'; $('editStatus').value = 'owned'; }
         detailViewSide = pendingScanSide;
         await renderDetailPreview(card);
-        $('cropModal').classList.remove('open');
         persistAndRender();
-        showToast(`已存入${pendingScanSide === 'front' ? '正面' : '背面'}（${Math.round(blob.size / 1024)} KB）`);
+        const kb = blob instanceof Blob ? Math.round(blob.size / 1024) : '';
+        showToast(`已拉正並存入${pendingScanSide === 'front' ? '正面' : '背面'}${kb ? '（' + kb + ' KB）' : ''}`);
       });
 
       // ============================================================
@@ -3162,6 +3310,10 @@
       $('bulkCamInput').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        if ($('bulkUseCropper').checked) {
+          openCropper(file, bulkSide, true);
+          return;
+        }
         try {
           const blob = await compressFileToCardBlob(file, 540, 754);
           await saveBulkBlobAndAdvance(blob);
