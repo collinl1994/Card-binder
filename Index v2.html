@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="私密卡冊" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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" />
+  <title>私密雙面活頁卡冊 — CJ &amp; Juicy Honey 收藏管理</title>
+  <style>
+    :root {
+      --bg: #0e1014;
+      --surface: #171a21;
+      --surface-2: #20242e;
+      --surface-3: #2a303d;
+      --border: #2f3646;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --pocket-bg: #11141a;
+      --radius: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: calc(10px + var(--safe-top)) 12px calc(84px + var(--safe-bottom));
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    .brand-dot {
+      width: 30px; height: 30px; border-radius: 8px;
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand-dot img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+    .brand-title {
+      font-size: 16px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .icon-btn {
+      height: 36px; padding: 0 10px; border-radius: 9px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .icon-btn:hover { background: var(--surface-3); }
+    .icon-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #fda4af; }
+
+    .btn-primary {
+      height: 36px; padding: 0 12px; border-radius: 9px;
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      height: 36px; padding: 0 12px; border-radius: 9px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-secondary:hover { background: var(--surface-3); }
+
+    .btn-danger {
+      height: 36px; padding: 0 12px; border-radius: 9px;
+      background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Privacy Blur */
+    body.privacy-blur .pocket img,
+    body.privacy-blur .detail-card-img,
+    body.privacy-blur .folder-cover-img,
+    body.privacy-blur .cover-preview-img {
+      filter: blur(22px) brightness(0.65);
+    }
+
+    /* Shelf View */
+    .shelf-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin: 14px 0 10px; flex-wrap: wrap;
+    }
+    .shelf-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .shelf-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .shelf-toolbar {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .shelf-search {
+      flex: 1; min-width: 180px; height: 36px; padding: 0 12px;
+      border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 14px;
+    }
+
+    .folder-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .folder-card:hover { transform: translateY(-2px); border-color: #64748b; }
+
+    .folder-cover-wrap {
+      position: relative; aspect-ratio: 1 / 1;
+      background: #0d1016;
+      overflow: hidden; cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .folder-cover-wrap::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(255,255,255,0.08), rgba(0,0,0,0.2));
+      z-index: 3; pointer-events: none;
+    }
+    .folder-cover-img { width: 100%; height: 100%; object-fit: contain; transition: filter 0.2s ease; }
+    .folder-cover-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 16px; line-height: 1.4; }
+
+    .folder-brand-tag {
+      position: absolute; top: 8px; left: 16px; z-index: 4;
+      background: rgba(14, 16, 20, 0.82); border: 1px solid rgba(255,255,255,0.16);
+      padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
+    }
+    .folder-cover-btn {
+      position: absolute; top: 8px; right: 8px; z-index: 4;
+      background: rgba(14, 16, 20, 0.82); border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc; padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    }
+    .folder-cover-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    .folder-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+    .folder-name {
+      font-size: 14px; font-weight: 700; line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .folder-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+    /* Binder Selector Strip */
+    .binder-bar { display: flex; align-items: center; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+    .binder-select {
+      flex: 1; min-width: 170px; height: 38px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0 12px; font-size: 14px; font-weight: 600;
+    }
+
+    /* Progress & Filter Panel */
+    .stats-card {
+      margin-top: 10px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px;
+    }
+    .stats-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+    .stats-nums { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .pill-ok { background: var(--ok-soft); color: #6ee7b7; }
+    .pill-miss { background: var(--accent-soft); color: #fda4af; }
+    .pill-skip { background: var(--surface-3); color: var(--muted); }
+
+    .progress-track { height: 6px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 8px 0 10px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #e11d48, #f59e0b); border-radius: 999px; transition: width 0.25s ease; }
+
+    .filter-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-chip {
+      height: 30px; padding: 0 10px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .filter-chip.active { background: var(--text); color: #0e1014; border-color: var(--text); font-weight: 700; }
+
+    .search-input {
+      flex: 1; min-width: 120px; height: 30px; padding: 0 10px;
+      border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px;
+    }
+
+    /* Binder Controls */
+    .sheet-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .sheet-indicator { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+    .side-badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .side-front { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .side-back { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .sheet-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Physical Binder Sheet */
+    .binder-stage { margin-top: 10px; perspective: 1400px; touch-action: pan-y; }
+    .binder-sheet {
+      position: relative;
+      background: linear-gradient(145deg, #1b1f2a, #12151c);
+      border: 1px solid #303748; border-radius: 16px;
+      padding: 12px 12px 12px 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .binder-sheet.back-side {
+      padding: 12px 26px 12px 12px;
+      border-color: rgba(245, 158, 11, 0.38);
+      background: linear-gradient(145deg, #1e1c1a, #141312);
+    }
+    .binder-sheet.flipping { transform: rotateY(16deg) scale(0.985); opacity: 0.72; }
+
+    .binder-rings {
+      position: absolute; top: 18px; bottom: 18px; left: 7px; width: 12px;
+      display: flex; flex-direction: column; justify-content: space-around; pointer-events: none;
+    }
+    .binder-sheet.back-side .binder-rings { left: auto; right: 7px; }
+    .ring-hole {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #0a0c10; border: 1.5px solid #475569; box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .sheet-meta-note {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--muted); margin-bottom: 8px; gap: 6px; flex-wrap: wrap;
+    }
+
+    .pocket-grid { display: grid; gap: 8px; }
+    .pocket-grid.grid-3x3 { grid-template-columns: repeat(3, 1fr); }
+    .pocket-grid.grid-2x2 { grid-template-columns: repeat(2, 1fr); max-width: 520px; margin: 0 auto; }
+
+    .pocket {
+      position: relative; aspect-ratio: 63 / 88; border-radius: 9px;
+      background: var(--pocket-bg); border: 1px solid #2b3242;
+      overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .pocket:active { transform: scale(0.97); }
+    .pocket:hover { border-color: #64748b; }
+    .pocket.missing { border-style: dashed; border-color: #3a4256; background: rgba(17, 20, 26, 0.72); }
+    .pocket.skip { opacity: 0.45; border-style: dotted; }
+    .pocket.empty-filler { opacity: 0.2; pointer-events: none; border-style: dashed; }
+
+    .pocket img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.2s ease; }
+    .pocket::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(130deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 42%);
+      pointer-events: none;
+    }
+
+    .pocket-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; padding: 5px; gap: 4px; }
+    .card-no {
+      background: rgba(10, 12, 16, 0.78); border: 1px solid rgba(255,255,255,0.14);
+      padding: 2px 5px; border-radius: 5px; font-size: 10px; font-weight: 700;
+    }
+    .card-sec { background: rgba(225, 29, 72, 0.85); color: #fff; padding: 2px 5px; border-radius: 5px; font-size: 9px; font-weight: 700; }
+    .card-sec.sec-Regular { background: rgba(51, 65, 85, 0.85); }
+    .card-sec.sec-Special { background: rgba(217, 119, 6, 0.9); }
+    .card-sec.sec-Hit { background: rgba(225, 29, 72, 0.92); }
+
+    .pocket-center { position: relative; z-index: 2; text-align: center; padding: 4px; color: var(--muted); font-size: 11px; line-height: 1.3; }
+    .pocket-center .plus-ico { font-size: 20px; display: block; margin-bottom: 2px; color: #64748b; }
+
+    .pocket-bottom {
+      position: relative; z-index: 2; padding: 4px 6px;
+      background: linear-gradient(to top, rgba(8, 10, 14, 0.92), rgba(8, 10, 14, 0));
+      font-size: 10px; display: flex; justify-content: space-between; align-items: center; gap: 4px;
+    }
+    .pocket-talent { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; font-weight: 600; }
+    .pocket-side-dot {
+      flex-shrink: 0; font-size: 9px; padding: 1px 4px; border-radius: 4px;
+      background: rgba(15, 23, 42, 0.85); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Bottom Pager */
+    .pager-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(14, 16, 20, 0.94);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + var(--safe-bottom)); z-index: 30;
+    }
+    .pager-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+    .pager-btn {
+      height: 40px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .pager-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .flip-main-btn {
+      height: 40px; padding: 0 16px; border-radius: 10px;
+      background: linear-gradient(135deg, #e11d48, #b91c1c); color: #fff;
+      font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+
+    .modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .modal-tab {
+      flex: 1; height: 34px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .modal-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 10px; font-size: 14px;
+    }
+    .form-textarea { min-height: 86px; resize: vertical; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Detail Viewer & Cover Preview */
+    .detail-viewer { display: flex; flex-direction: column; align-items: center; margin-bottom: 12px; }
+    .detail-card-box {
+      width: 210px; aspect-ratio: 63 / 88; border-radius: 12px;
+      background: var(--pocket-bg); border: 1px solid var(--border);
+      overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .detail-card-img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.2s ease; }
+    .detail-empty { color: var(--muted); font-size: 12px; text-align: center; padding: 12px; }
+    .detail-side-tabs { display: flex; gap: 6px; margin-top: 8px; }
+    .scan-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+
+    .cover-preview-box {
+      width: 190px; aspect-ratio: 1 / 1; margin: 0 auto 12px; border-radius: 12px;
+      background: #0d1016; border: 1px solid var(--border);
+      overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .cover-preview-img { width: 100%; height: 100%; object-fit: contain; transition: filter 0.2s ease; }
+
+    /* Cropper & 3x3 Slicer */
+    .crop-wrap {
+      position: relative; width: 100%; max-width: 320px; aspect-ratio: 63 / 88;
+      margin: 0 auto 12px; background: #050608; border: 2px solid var(--accent);
+      border-radius: 10px; overflow: hidden; touch-action: none;
+    }
+    .crop-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    .crop-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+    .slicer-wrap {
+      position: relative; width: 100%; max-height: 360px; background: #050608;
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      margin: 8px 0 10px; touch-action: none; display: flex; align-items: center; justify-content: center;
+    }
+    .slicer-canvas { max-width: 100%; max-height: 360px; display: block; cursor: crosshair; }
+
+    /* Continuous Bulk Scan UI */
+    .bulk-header-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bulk-slot-big { font-size: 20px; font-weight: 800; color: #fff; }
+    .bulk-slot-sub { font-size: 12px; color: var(--muted); }
+
+    .bulk-viewfinder {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 63 / 88;
+      margin: 0 auto 10px;
+      background: #050608;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bulk-viewfinder video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bulk-guide-box {
+      position: absolute;
+      inset: 8%;
+      border: 2px dashed rgba(252, 211, 77, 0.85);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .bulk-vf-placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .bulk-thumbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bulk-thumb-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bulk-thumb-box.active-step {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .bulk-thumb-img {
+      width: 36px;
+      height: 50px;
+      border-radius: 5px;
+      background: #0a0c10;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .bulk-shutter-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e11d48, #b91c1c);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+      margin-bottom: 8px;
+    }
+    .bulk-shutter-btn:active { transform: scale(0.98); }
+    .bulk-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Full-Screen Card Zoom Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(10px + var(--safe-top)) 12px 10px;
+      background: rgba(14, 16, 20, 0.88);
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    .lightbox-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 80vh;
+      object-fit: contain;
+      transform-origin: center center;
+      will-change: transform;
+      pointer-events: none;
+      border-radius: 10px;
+    }
+    body.privacy-blur .lightbox-img {
+      filter: blur(24px) brightness(0.6);
+    }
+    .lightbox-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px calc(12px + var(--safe-bottom));
+      background: rgba(14, 16, 20, 0.88);
+      border-top: 1px solid var(--border);
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    /* PIN Lock Screen */
+    .pin-screen {
+      position: fixed; inset: 0; background: var(--bg); z-index: 100;
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+    }
+    .pin-screen.open { display: flex; }
+    .pin-box { width: 100%; max-width: 300px; text-align: center; }
+    .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 18px 0 22px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); }
+    .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .pin-key { height: 54px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 20px; font-weight: 700; }
+    .pin-key:active { background: var(--surface-3); }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: calc(14px + var(--safe-top)); left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      background: #1e293b; border: 1px solid #475569; color: #f8fafc;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+      z-index: 120; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .help-note {
+      font-size: 12px; color: var(--muted); line-height: 1.5;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-top: 8px;
+    }
+    .storage-box {
+      font-size: 12px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-bottom: 10px; line-height: 1.5;
+    }
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+
+    @media (max-width: 480px) {
+      .pocket-grid.grid-3x3 { gap: 6px; }
+      .binder-sheet { padding: 9px 9px 9px 22px; }
+      .binder-sheet.back-side { padding: 9px 22px 9px 9px; }
+      .card-no { font-size: 9px; padding: 1px 4px; }
+      .card-sec { font-size: 8px; padding: 1px 4px; }
+      .pocket-bottom { font-size: 9px; padding: 3px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PIN Lock Overlay -->
+  <div id="pinScreen" class="pin-screen">
+    <div class="pin-box">
+      <div class="brand-dot" style="margin:0 auto 10px;width:54px;height:54px;border-radius:14px;"><img src="data:image/png;base64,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" alt="卡冊圖示" /></div>
+      <h2 style="margin:0 0 6px;font-size:18px;">私密卡冊已鎖定</h2>
+      <div id="pinMsg" style="font-size:13px;color:var(--muted);">請輸入 4 位數 PIN 碼解鎖</div>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="pin-pad" id="pinPad"></div>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"><img src="data:image/png;base64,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" alt="卡冊圖示" /></div>
+        <div class="brand-title">私密雙面卡冊</div>
+      </div>
+      <div class="topbar-actions">
+        <button id="shelfToggleBtn" class="icon-btn active" title="切換卡冊書櫃">書櫃中</button>
+        <button id="blurBtn" class="icon-btn" title="一鍵隱私模糊">模糊</button>
+        <button id="copyMissingBtn" class="icon-btn" title="複製缺卡清單">複製缺卡</button>
+        <button id="settingsBtn" class="icon-btn" title="備份與設定">備份 / 設定</button>
+      </div>
+    </header>
+
+    <!-- Shelf View -->
+    <section id="shelfView">
+      <div class="shelf-header">
+        <div>
+          <h2 class="shelf-title">我的卡冊書櫃</h2>
+          <div class="shelf-sub" id="shelfSummarySub">支援數千張雙面卡本機分頁載入｜點封面翻開 3×3 活頁</div>
+        </div>
+        <button id="shelfNewBinderBtn" class="btn-primary">+ 新增卡冊</button>
+      </div>
+      <div class="shelf-toolbar">
+        <input id="shelfSearchInput" class="shelf-search" type="search" placeholder="跨卡冊搜尋：彈數、女優名稱或卡號..." />
+        <button id="shelfImportSingleBtn" class="btn-secondary">匯入單本卡冊</button>
+      </div>
+      <div id="shelfGrid" class="shelf-grid"></div>
+    </section>
+
+    <!-- Binder View -->
+    <div id="binderView" class="hidden">
+      <div class="binder-bar">
+        <select id="binderSelect" class="binder-select" aria-label="選擇卡冊"></select>
+        <button id="editCoverBtn" class="btn-secondary">換封面</button>
+        <button id="bulkScanBtn" class="btn-primary">連續拍卡</button>
+        <button id="batchImportBtn" class="btn-secondary">批次匯入</button>
+        <button id="addCardsBtn" class="btn-secondary">+ 加卡位</button>
+        <button id="newBinderBtn" class="btn-secondary">+ 新卡冊</button>
+      </div>
+
+      <!-- Stats & Filters -->
+      <section class="stats-card">
+        <div class="stats-top">
+          <div class="stats-nums" id="statsNums"></div>
+          <div id="statsPct" style="font-weight:700;color:#fcd34d;">0%</div>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+        <div class="filter-row">
+          <button class="filter-chip active" data-status="all">全部</button>
+          <button class="filter-chip" data-status="owned">已擁有</button>
+          <button class="filter-chip" data-status="missing">僅看缺卡</button>
+          <button class="filter-chip" data-status="skip">已略過</button>
+          <select id="sectionFilter" class="filter-chip" style="padding-right:6px;" aria-label="分區篩選">
+            <option value="all">全部分區</option>
+            <option value="Regular">Regular 普卡</option>
+            <option value="Special">Special 特卡</option>
+            <option value="Hit">Hit 稀有卡</option>
+          </select>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋卡號 / 女優 / 限量..." />
+        </div>
+      </section>
+
+      <!-- Sheet Controls -->
+      <div class="sheet-controls">
+        <div class="sheet-indicator">
+          <span id="sheetLabel">第 1 頁</span>
+          <span id="sideBadge" class="side-badge side-front">正面 3×3</span>
+        </div>
+        <div class="sheet-btns">
+          <button id="orderToggleBtn" class="icon-btn active" title="切換每排順序 3-2-1 或 1-2-3">順序：3-2-1</button>
+          <button id="mirrorToggleBtn" class="icon-btn active" title="模擬實體透明九宮格翻面鏡像">透明頁鏡像：開</button>
+          <button id="gridToggleBtn" class="icon-btn" title="切換九宮格與四宮格">3×3</button>
+        </div>
+      </div>
+
+      <!-- Binder Sheet -->
+      <main class="binder-stage" id="binderStage">
+        <div id="binderSheet" class="binder-sheet">
+          <div class="binder-rings">
+            <span class="ring-hole"></span><span class="ring-hole"></span>
+            <span class="ring-hole"></span><span class="ring-hole"></span>
+          </div>
+          <div class="sheet-meta-note">
+            <span id="sheetHint">左右滑動翻頁｜點擊卡位可掃描或看大圖</span>
+            <span id="slotRangeText"></span>
+          </div>
+          <div id="pocketGrid" class="pocket-grid grid-3x3"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Pager -->
+  <nav id="pagerBar" class="pager-bar hidden">
+    <div class="pager-inner">
+      <button id="prevPageBtn" class="pager-btn">← 上一面</button>
+      <button id="flipSideBtn" class="flip-main-btn">翻面看背面</button>
+      <button id="nextPageBtn" class="pager-btn">下一面 →</button>
+    </div>
+  </nav>
+
+  <!-- Card Detail Modal -->
+  <div id="cardModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cardModalTitle">卡片詳情</h3>
+        <button class="icon-btn" id="closeCardModalBtn">關閉</button>
+      </div>
+
+      <div class="detail-viewer">
+        <div class="detail-card-box" id="detailCardBox" title="點擊翻面">
+          <img id="detailCardImg" class="detail-card-img" alt="卡片圖片" style="display:none;" />
+          <div id="detailEmpty" class="detail-empty">尚未掃描此面圖片<br />點下方按鈕拍照或匯入</div>
+        </div>
+        <div class="detail-side-tabs">
+          <button id="viewFrontTab" class="filter-chip active">正面</button>
+          <button id="viewBackTab" class="filter-chip">背面</button>
+          <button id="openZoomBtn" class="filter-chip" style="background:var(--accent-soft);color:#fda4af;border-color:var(--accent);">放大檢視</button>
+        </div>
+      </div>
+
+      <div class="scan-actions">
+        <button id="scanFrontBtn" class="btn-primary">掃描 / 上傳正面</button>
+        <button id="scanBackBtn" class="btn-secondary">掃描 / 上傳背面</button>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px;">
+        <button id="clearSideImgBtn" class="btn-danger" style="height:30px;font-size:12px;">清除目前這面圖片</button>
+      </div>
+      <input id="cameraInput" type="file" accept="image/*" style="display:none;" />
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="editCardNo">卡號</label>
+          <input id="editCardNo" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editSection">分區</label>
+          <select id="editSection" class="form-select">
+            <option value="Regular">Regular 普卡</option>
+            <option value="Special">Special 特卡</option>
+            <option value="Hit">Hit 稀有卡（簽名/衣料/拍立得）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="editTalent">女優 / 名稱</label>
+          <input id="editTalent" class="form-input" placeholder="例：八掛海 / 紗倉真菜" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editSerial">限量編號（選填）</label>
+          <input id="editSerial" class="form-input" placeholder="例：05/30 或 1/1" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="editStatus">收集狀態</label>
+          <select id="editStatus" class="form-select">
+            <option value="owned">已擁有</option>
+            <option value="missing">缺卡</option>
+            <option value="skip">不強求 / 略過（不計入缺卡）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editNote">備註（價錢 / 品相）</label>
+          <input id="editNote" class="form-input" placeholder="例：卡況良好 / HK$120" />
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
+        <button id="deleteCardBtn" class="btn-danger">刪除此卡位</button>
+        <button id="saveCardBtn" class="btn-primary">儲存變更</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single-Card Cropper Modal -->
+  <div id="cropModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cropModalTitle">裁切卡片（63×88mm 比例）</h3>
+        <button class="icon-btn" id="cancelCropBtn">取消</button>
+      </div>
+      <div class="crop-wrap">
+        <canvas id="cropCanvas" class="crop-canvas" width="420" height="586"></canvas>
+      </div>
+      <div class="crop-controls">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:var(--muted);width:42px;">縮放</span>
+          <input id="cropZoom" type="range" min="0.5" max="3.0" step="0.02" value="1" style="flex:1;" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:space-between;">
+          <button id="cropRotateBtn" class="btn-secondary" style="flex:1;">旋轉 90°</button>
+          <button id="cropResetBtn" class="btn-secondary" style="flex:1;">重設位置</button>
+          <button id="confirmCropBtn" class="btn-primary" style="flex:1.4;">套用並存成 Blob</button>
+        </div>
+      </div>
+      <div class="help-note">系統會自動壓縮為 540×754px（每面約 50–70KB）並以二進位 Blob 單獨存進本機，幾千張也能在 iPhone 流暢翻頁。</div>
+    </div>
+  </div>
+
+  <!-- Batch Auto-Pair & 3x3 Sheet Slicer Modal -->
+  <div id="batchImportModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">高速批次匯入（數千張專用）</h3>
+        <button class="icon-btn" id="closeBatchImportBtn">關閉</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button id="tabAutoPair" class="modal-tab active">批次正反配對（掃描器）</button>
+        <button id="tabSheetSlice" class="modal-tab">整頁 3×3 九切（手機拍）</button>
+      </div>
+
+      <!-- Tab 1: Auto Pair -->
+      <div id="panelAutoPair">
+        <div class="form-group">
+          <label class="form-label" for="pairModeSelect">圖片配對順序</label>
+          <select id="pairModeSelect" class="form-select">
+            <option value="duplex">雙面交替（1正、2背、3正、4背… 適用雙面掃描器）</option>
+            <option value="front">全部依序填入「正面」</option>
+            <option value="back">全部依序填入「背面」</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pairStartSelect">開始填入位置</label>
+          <select id="pairStartSelect" class="form-select">
+            <option value="firstMissing">從第一個「缺卡」空位開始（不夠會自動補新格）</option>
+            <option value="currentSheet">從目前顯示的這一頁第 1 格開始覆蓋</option>
+          </select>
+        </div>
+        <button id="pickBatchFilesBtn" class="btn-primary" style="width:100%;">從「檔案 / USB 手指」多選整批圖片</button>
+        <input id="batchFilesInput" type="file" accept="image/*" multiple style="display:none;" />
+        <div id="batchProgressBox" class="hidden" style="margin-top:10px;">
+          <div id="batchProgressText" style="font-size:12px;color:#fcd34d;margin-bottom:4px;">準備中...</div>
+          <div class="progress-track" style="margin:0;"><div id="batchProgressFill" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="help-note">配合 Brother ADS-1700W / Epson ES-580W 雙面掃描器存進 USB 手指後，插上手機直接全選該彈所有掃描圖（例如 144 張），系統會依檔名自動壓縮並配對成 72 張雙面卡。</div>
+      </div>
+
+      <!-- Tab 2: 3x3 Sheet Auto-Slicer -->
+      <div id="panelSheetSlice" class="hidden">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="sliceSideSelect">這張整頁照片是</label>
+            <select id="sliceSideSelect" class="form-select">
+              <option value="front">正面 3×3（1-2-3 順序）</option>
+              <option value="back">背面 3×3（自動鏡像 3-2-1 對應回正面）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sliceGapRange">格間去邊比例：<span id="sliceGapVal">4%</span></label>
+            <input id="sliceGapRange" type="range" min="0" max="12" step="1" value="4" style="width:100%;margin-top:8px;" />
+          </div>
+        </div>
+        <button id="pickSlicePhotoBtn" class="btn-secondary" style="width:100%;">拍攝或選擇整頁 3×3 照片</button>
+        <input id="slicePhotoInput" type="file" accept="image/*" style="display:none;" />
+        <div class="slicer-wrap">
+          <canvas id="slicerCanvas" class="slicer-canvas" width="420" height="320"></canvas>
+        </div>
+        <button id="runSliceImportBtn" class="btn-primary" style="width:100%;" disabled>自動透視拉正並切成 9 張填入目前這頁</button>
+        <div class="help-note">拖動紅色四個角對齊九宮格（或 9 張散卡外框）的四個頂點，即使手機斜拍避開反光，系統也會自動透視拉正並切成 9 張標準卡尺寸寫入本頁。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Binder Modal -->
+  <div id="newBinderModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">新增卡冊（彈數）</h3>
+        <button class="icon-btn" id="closeNewBinderBtn">關閉</button>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="nbBrand">品牌系列</label>
+          <select id="nbBrand" class="form-select">
+            <option value="CJ">CJ SEXY CARD</option>
+            <option value="JH">Juicy Honey</option>
+            <option value="OTHER">自訂系列</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="nbTitle">彈數名稱</label>
+          <input id="nbTitle" class="form-input" placeholder="例：CJ Vol.144 八掛海" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="nbDefaultTalent">預設女優名稱（可留空）</label>
+        <input id="nbDefaultTalent" class="form-input" placeholder="例：八掛海" />
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="nbRegCount">自動建立 Regular 張數</label>
+          <input id="nbRegCount" class="form-input" type="number" min="0" max="300" value="72" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="nbSpCount">自動建立 Special 張數</label>
+          <input id="nbSpCount" class="form-input" type="number" min="0" max="100" value="9" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button id="createBinderSubmitBtn" class="btn-primary">建立卡冊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batch Add / Import Checklist Modal -->
+  <div id="addCardsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">批量加卡位 / 匯入 Checklist</h3>
+        <button class="icon-btn" id="closeAddCardsBtn">關閉</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">方式一：快速連續編號</label>
+        <div class="form-row-2">
+          <input id="batchPrefix" class="form-input" placeholder="前綴（例：SP- 或留空）" />
+          <select id="batchSection" class="form-select">
+            <option value="Regular">Regular 普卡</option>
+            <option value="Special">Special 特卡</option>
+            <option value="Hit">Hit 稀有卡</option>
+          </select>
+        </div>
+        <div class="form-row-2" style="margin-top:6px;">
+          <input id="batchStart" class="form-input" type="number" value="1" placeholder="起始編號" />
+          <input id="batchEnd" class="form-input" type="number" value="9" placeholder="結束編號" />
+        </div>
+        <input id="batchTalent" class="form-input" style="margin-top:6px;" placeholder="女優名稱（選填）" />
+        <button id="runBatchAddBtn" class="btn-secondary" style="margin-top:8px;width:100%;">加入這批連續編號</button>
+      </div>
+      <div class="divider"></div>
+      <div class="form-group">
+        <label class="form-label" for="pasteChecklist">方式二：貼上 Checklist 清單（每行一張：卡號, 女優/名稱, 分區）</label>
+        <textarea id="pasteChecklist" class="form-textarea" placeholder="01, JULIA, Regular&#10;SP01, JULIA 箔押, Special&#10;AU01, JULIA 親簽, Hit"></textarea>
+        <button id="runPasteImportBtn" class="btn-primary" style="margin-top:8px;width:100%;">解析並匯入卡位</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">本機容量、獨立備份與隱私鎖</h3>
+        <button class="icon-btn" id="closeSettingsBtn">關閉</button>
+      </div>
+
+      <div id="storageStatsBox" class="storage-box">正在計算本機儲存用量...</div>
+
+      <div class="form-group">
+        <label class="form-label">推薦：單本卡冊獨立備份（每彈獨立存檔，幾千張也不會當機）</label>
+        <div class="form-row-2">
+          <button id="exportSingleBinderBtn" class="btn-primary">匯出目前這本卡冊</button>
+          <button id="importSingleBinderBtn" class="btn-secondary">匯入單本卡冊（合併）</button>
+        </div>
+        <input id="singleBinderFileInput" type="file" accept="application/json,.json" style="display:none;" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">全書櫃完整備份（適合總圖數 400 張內）</label>
+        <div class="form-row-2">
+          <button id="exportBackupBtn" class="btn-secondary">匯出全部卡冊 (.json)</button>
+          <button id="importBackupBtn" class="btn-secondary">還原全部備份</button>
+        </div>
+        <input id="backupFileInput" type="file" accept="application/json,.json" style="display:none;" />
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="pinInput">4 位數隱私 PIN 碼（留空並按儲存即關閉密碼鎖）</label>
+        <div style="display:flex;gap:8px;">
+          <input id="pinInput" class="form-input" type="password" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數字" />
+          <button id="savePinBtn" class="btn-secondary" style="flex-shrink:0;">儲存 PIN</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label class="form-label">目前卡冊操作</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="lockNowBtn" class="btn-secondary">立即鎖定畫面</button>
+          <button id="deleteBinderBtn" class="btn-danger">刪除目前這本卡冊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folder Cover Modal -->
+  <div id="coverModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="coverModalTitle">設定卡冊封面</h3>
+        <button class="icon-btn" id="closeCoverModalBtn">關閉</button>
+      </div>
+
+      <div class="cover-preview-box">
+        <img id="coverPreviewImg" class="cover-preview-img" alt="卡冊封面預覽" style="display:none;" />
+        <div id="coverPreviewEmpty" class="detail-empty">尚未設定封面<br />可搜尋盒面或上傳圖片</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="coverSearchQuery">1. 線上搜尋實體卡盒封面（自動開新分頁）</label>
+        <input id="coverSearchQuery" class="form-input" placeholder="例：CJ SEXY CARD Vol.144 BOX" />
+        <div class="form-row-2" style="margin-top:6px;">
+          <button id="searchGoogleImgBtn" class="btn-primary">Google 圖片搜尋</button>
+          <button id="searchJpBoxBtn" class="btn-secondary">駿河屋 / 日網搜尋</button>
+        </div>
+        <div class="help-note">在搜尋結果長按盒面圖片選擇「拷貝影像」或「儲存到照片」，再回到這裡點下方「貼上剪貼簿圖片」或「相簿選擇」即可存入本機。</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label class="form-label">2. 匯入封面到本機</label>
+        <div class="form-row-2">
+          <button id="uploadCoverBtn" class="btn-primary">相簿選擇 / 拍卡盒</button>
+          <button id="pasteCoverBtn" class="btn-secondary">貼上剪貼簿圖片</button>
+        </div>
+        <input id="coverFileInput" type="file" accept="image/*" style="display:none;" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="coverUrlInput">3. 或直接貼上網路盒面圖片網址</label>
+        <div style="display:flex;gap:8px;">
+          <input id="coverUrlInput" class="form-input" placeholder="https://..." />
+          <button id="applyCoverUrlBtn" class="btn-secondary" style="flex-shrink:0;">套用網址</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
+        <button id="removeCoverBtn" class="btn-danger">移除封面</button>
+        <button id="doneCoverBtn" class="btn-primary">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continuous Bulk Scan Modal -->
+  <div id="bulkScanModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">連續順序掃描（自動跳下一張）</h3>
+        <button class="icon-btn" id="closeBulkScanBtn">結束</button>
+      </div>
+
+      <div class="form-row-2" style="margin-bottom:8px;">
+        <select id="bulkModeSelect" class="form-select" style="font-size:12px;padding:6px 8px;" aria-label="連續掃描模式">
+          <option value="both">雙面連續（正→背→自動下一張）</option>
+          <option value="front">只拍正面（拍完自動下一張）</option>
+          <option value="back">只拍背面（拍完自動下一張）</option>
+        </select>
+        <button id="toggleLiveCamBtn" class="btn-secondary" style="height:34px;font-size:12px;">開啟即時取景相機</button>
+      </div>
+
+      <div class="bulk-header-card">
+        <div>
+          <div class="bulk-slot-big" id="bulkSlotTitle">#01</div>
+          <div class="bulk-slot-sub" id="bulkSlotSub">Regular｜第 1 / 18 格</div>
+        </div>
+        <span id="bulkStepBadge" class="side-badge side-front">步驟 1/2：拍正面</span>
+      </div>
+
+      <div class="bulk-thumbs">
+        <div id="bulkThumbFrontBox" class="bulk-thumb-box active-step">
+          <img id="bulkThumbFront" class="bulk-thumb-img" alt="正面縮圖" />
+          <div style="font-size:12px;line-height:1.3;"><strong>正面</strong><br /><span id="bulkFrontStatus" style="color:var(--muted);">待拍攝</span></div>
+        </div>
+        <div id="bulkThumbBackBox" class="bulk-thumb-box">
+          <img id="bulkThumbBack" class="bulk-thumb-img" alt="背面縮圖" />
+          <div style="font-size:12px;line-height:1.3;"><strong>背面</strong><br /><span id="bulkBackStatus" style="color:var(--muted);">待拍攝</span></div>
+        </div>
+      </div>
+
+      <div id="bulkViewfinder" class="bulk-viewfinder hidden">
+        <video id="bulkVideo" playsinline autoplay muted></video>
+        <div class="bulk-guide-box"></div>
+      </div>
+
+      <button id="bulkShutterBtn" class="bulk-shutter-btn">拍正面（#01）</button>
+      <input id="bulkCamInput" type="file" accept="image/*" capture="environment" style="display:none;" />
+
+      <div class="bulk-nav-row">
+        <button id="bulkPrevBtn" class="btn-secondary">← 上一張</button>
+        <button id="bulkMissingSkipBtn" class="btn-danger">缺這張 → 下一格</button>
+        <button id="bulkNextBtn" class="btn-secondary">下一張 →</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:4px;">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input id="bulkAutoSkipDone" type="checkbox" checked />
+          自動略過已拍完雙面的卡位
+        </label>
+        <span id="bulkSessionCount">本次已掃：0 面</span>
+      </div>
+
+      <div class="help-note">拍完正面會自動切到「拍背面」，拍完背面自動跳到下一張卡。若順序中缺了某一兩張，按中間「缺這張 → 下一格」即可直接跳過。開啟「即時取景相機」可直接按大紅鈕一鍵連拍、免按確認。</div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Card Zoom Lightbox -->
+  <div id="lightboxModal" class="lightbox">
+    <div class="lightbox-top">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <strong id="lightboxTitle" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#01 正面</strong>
+        <span id="lightboxZoomPct" class="pill pill-skip">100%</span>
+      </div>
+      <button id="closeLightboxBtn" class="icon-btn">關閉</button>
+    </div>
+    <div id="lightboxStage" class="lightbox-stage">
+      <img id="lightboxImg" class="lightbox-img" alt="卡片放大圖" />
+    </div>
+    <div class="lightbox-bottom">
+      <button id="zoomOutBtn" class="btn-secondary">－ 縮小</button>
+      <button id="zoomResetBtn" class="btn-secondary">100%</button>
+      <button id="zoomInBtn" class="btn-secondary">＋ 放大</button>
+      <button id="lightboxFlipBtn" class="btn-primary">翻面看背面</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      // ============================================================
+      // 1. Scalable Dual-Store IndexedDB (meta JSON + images Blobs)
+      // ============================================================
+      const DB_NAME = 'PrivateCardBinderDB_v2';
+      const META_STORE = 'meta';
+      const IMG_STORE = 'images';
+      let dbInstance = null;
+      const memImageStore = new Map(); // Fallback when IndexedDB is blocked
+      const objectUrlCache = new Map(); // LRU cache key -> objectURL
+      const MAX_URL_CACHE = 72;
+
+      function openDB() {
+        return new Promise((resolve) => {
+          if (!('indexedDB' in window)) return resolve(null);
+          try {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(META_STORE)) db.createObjectStore(META_STORE);
+              if (!db.objectStoreNames.contains(IMG_STORE)) db.createObjectStore(IMG_STORE);
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+      }
+
+      async function saveMetaToDB(metaObj) {
+        if (!dbInstance) dbInstance = await openDB();
+        if (!dbInstance) {
+          try { localStorage.setItem('pcb_v2_meta', JSON.stringify(metaObj)); } catch {}
+          return;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(META_STORE, 'readwrite');
+            tx.objectStore(META_STORE).put(metaObj, 'root');
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch { resolve(false); }
+        });
+      }
+
+      async function loadMetaFromDB() {
+        if (!dbInstance) dbInstance = await openDB();
+        if (!dbInstance) {
+          try {
+            const raw = localStorage.getItem('pcb_v2_meta');
+            return raw ? JSON.parse(raw) : null;
+          } catch { return null; }
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(META_STORE, 'readonly');
+            const req = tx.objectStore(META_STORE).get('root');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        });
+      }
+
+      function revokeCachedUrl(key) {
+        if (objectUrlCache.has(key)) {
+          const url = objectUrlCache.get(key);
+          if (url && url.startsWith('blob:')) URL.revokeObjectURL(url);
+          objectUrlCache.delete(key);
+        }
+      }
+
+      async function putImageBlob(key, blobOrString) {
+        revokeCachedUrl(key);
+        if (!dbInstance) dbInstance = await openDB();
+        if (!dbInstance) {
+          memImageStore.set(key, blobOrString);
+          return;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(IMG_STORE, 'readwrite');
+            tx.objectStore(IMG_STORE).put(blobOrString, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch { resolve(false); }
+        });
+      }
+
+      async function deleteImageBlob(key) {
+        revokeCachedUrl(key);
+        memImageStore.delete(key);
+        if (!dbInstance) dbInstance = await openDB();
+        if (!dbInstance) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(IMG_STORE, 'readwrite');
+            tx.objectStore(IMG_STORE).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch { resolve(false); }
+        });
+      }
+
+      async function getImageRaw(key) {
+        if (!dbInstance) dbInstance = await openDB();
+        if (!dbInstance) return memImageStore.get(key) || null;
+        return new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(IMG_STORE, 'readonly');
+            const req = tx.objectStore(IMG_STORE).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        });
+      }
+
+      async function getImageDisplayUrl(key) {
+        if (objectUrlCache.has(key)) {
+          const url = objectUrlCache.get(key);
+          // Refresh LRU order
+          objectUrlCache.delete(key);
+          objectUrlCache.set(key, url);
+          return url;
+        }
+        const raw = await getImageRaw(key);
+        if (!raw) return '';
+        let url = '';
+        if (typeof raw === 'string') {
+          url = raw;
+        } else if (raw instanceof Blob) {
+          url = URL.createObjectURL(raw);
+        }
+        if (url) {
+          objectUrlCache.set(key, url);
+          while (objectUrlCache.size > MAX_URL_CACHE) {
+            const oldestKey = objectUrlCache.keys().next().value;
+            revokeCachedUrl(oldestKey);
+          }
+        }
+        return url;
+      }
+
+      async function getStorageSummary() {
+        let count = 0;
+        let bytes = 0;
+        if (!dbInstance) dbInstance = await openDB();
+        if (!dbInstance) {
+          memImageStore.forEach((v) => {
+            count++;
+            bytes += v instanceof Blob ? v.size : String(v).length;
+          });
+          return { count, bytes };
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(IMG_STORE, 'readonly');
+            const req = tx.objectStore(IMG_STORE).openCursor();
+            req.onsuccess = (e) => {
+              const cur = e.target.result;
+              if (cur) {
+                count++;
+                const v = cur.value;
+                bytes += v instanceof Blob ? v.size : String(v).length;
+                cur.continue();
+              } else {
+                resolve({ count, bytes });
+              }
+            };
+            req.onerror = () => resolve({ count, bytes });
+          } catch { resolve({ count, bytes }); }
+        });
+      }
+
+      function cardImgKey(cardId, side) { return `card:${cardId}:${side}`; }
+      function coverImgKey(binderId) { return `cover:${binderId}`; }
+
+      // Compress canvas to compact JPEG Blob (100% reliable on iOS Safari)
+      function canvasToCompactBlob(canvas, quality = 0.80) {
+        return new Promise((resolve) => {
+          if (canvas.toBlob) {
+            canvas.toBlob((jpg) => {
+              if (jpg && jpg.size > 0) return resolve(jpg);
+              // DataURL fallback
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              resolve(dataUrl);
+            }, 'image/jpeg', quality);
+          } else {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          }
+        });
+      }
+
+      function blobToDataUrl(blobOrStr) {
+        return new Promise((resolve) => {
+          if (!blobOrStr) return resolve('');
+          if (typeof blobOrStr === 'string') return resolve(blobOrStr);
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result || '');
+          reader.onerror = () => resolve('');
+          reader.readAsDataURL(blobOrStr);
+        });
+      }
+
+      async function dataUrlToBlob(dataUrl) {
+        if (!dataUrl || dataUrl.startsWith('http')) return dataUrl;
+        try {
+          const res = await fetch(dataUrl);
+          return await res.blob();
+        } catch {
+          return dataUrl;
+        }
+      }
+
+      function compressFileToCardBlob(file, maxW = 540, maxH = 754) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = async () => {
+            URL.revokeObjectURL(url);
+            const canvas = document.createElement('canvas');
+            canvas.width = maxW;
+            canvas.height = maxH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, maxW, maxH);
+            // Center-cover fit to 63:88 card aspect
+            const scale = Math.max(maxW / img.width, maxH / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            ctx.drawImage(img, (maxW - dw) / 2, (maxH - dh) / 2, dw, dh);
+            const blob = await canvasToCompactBlob(canvas, 0.78);
+            resolve(blob);
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load failed')); };
+          img.src = url;
+        });
+      }
+
+      // ============================================================
+      // 2. Demo Data Generators (Zero External Requests)
+      // ============================================================
+      function makeSampleSvg(label, sub, side, c1, c2) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="315" height="440" viewBox="0 0 315 440">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="315" height="440" rx="14" fill="url(#g)"/>
+          <rect x="14" y="14" width="287" height="412" rx="10" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+          <text x="157" y="110" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="16" font-family="sans-serif" font-weight="700">${side}</text>
+          <circle cx="157" cy="215" r="54" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+          <text x="157" y="226" text-anchor="middle" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="800">${label}</text>
+          <text x="157" y="340" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="17" font-family="sans-serif" font-weight="600">${sub}</text>
+          <text x="157" y="380" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="12" font-family="sans-serif">點此替換為你的實拍掃描圖</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      function makeSampleCoverSvg(brand, title, sub, c1, c2) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+          <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="360" height="360" fill="url(#bg)"/>
+          <rect x="16" y="16" width="328" height="328" rx="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+          <rect x="34" y="36" width="118" height="28" rx="6" fill="rgba(0,0,0,0.45)"/>
+          <text x="93" y="55" text-anchor="middle" fill="#fcd34d" font-size="13" font-family="sans-serif" font-weight="800">${brand}</text>
+          <text x="180" y="165" text-anchor="middle" fill="#ffffff" font-size="26" font-family="sans-serif" font-weight="800">${title}</text>
+          <text x="180" y="202" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="14" font-family="sans-serif">${sub}</text>
+          <rect x="70" y="274" width="220" height="34" rx="17" fill="rgba(255,255,255,0.14)"/>
+          <text x="180" y="295" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="12" font-family="sans-serif">點「換封面」可搜尋官方盒面</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      async function seedDefaultState() {
+        const cjCards = [];
+        for (let i = 1; i <= 18; i++) {
+          const num = String(i).padStart(2, '0');
+          const id = 'cj_demo_' + i;
+          const isDemo = i <= 3;
+          if (isDemo) {
+            await putImageBlob(cardImgKey(id, 'front'), makeSampleSvg('#' + num, '正面範例圖', 'FRONT 正面', '#881337', '#1e1b4b'));
+            await putImageBlob(cardImgKey(id, 'back'), makeSampleSvg('#' + num, '背面範例圖', 'BACK 背面', '#78350f', '#1c1917'));
+          }
+          cjCards.push({
+            id, no: num, section: i <= 15 ? 'Regular' : 'Special',
+            talent: '八掛海（範例）', serial: i === 3 ? '05/30' : '',
+            status: isDemo ? 'owned' : (i === 18 ? 'skip' : 'missing'),
+            note: isDemo ? '可點下方「翻面看背面」測試鏡像翻頁' : '',
+            hasFront: isDemo, hasBack: isDemo
+          });
+        }
+
+        const jhCards = [];
+        const talents = ['女優 A', '女優 B', '女優 C', '女優 D'];
+        for (let i = 1; i <= 9; i++) {
+          const num = String(i).padStart(2, '0');
+          const id = 'jh_demo_' + i;
+          const isDemo = i === 1;
+          if (isDemo) {
+            await putImageBlob(cardImgKey(id, 'front'), makeSampleSvg('JH-01', '正面範例圖', 'FRONT 正面', '#0f766e', '#172554'));
+            await putImageBlob(cardImgKey(id, 'back'), makeSampleSvg('JH-01', '背面範例圖', 'BACK 背面', '#6b21a8', '#1e1b4b'));
+          }
+          jhCards.push({
+            id, no: 'JH-' + num, section: i <= 6 ? 'Regular' : (i <= 8 ? 'Special' : 'Hit'),
+            talent: talents[(i - 1) % 4], serial: i === 9 ? '1/1' : '',
+            status: isDemo ? 'owned' : (i === 9 ? 'skip' : 'missing'),
+            note: '', hasFront: isDemo, hasBack: isDemo
+          });
+        }
+
+        await putImageBlob(coverImgKey('binder_cj_demo'), makeSampleCoverSvg('CJ SEXY CARD', 'Vol.144 八掛海', 'OFFICIAL BOX COVER', '#9f1239', '#1e1b4b'));
+        await putImageBlob(coverImgKey('binder_jh_demo'), makeSampleCoverSvg('JUICY HONEY', 'PLUS #28', 'COLLECTION BOX COVER', '#0f766e', '#1e293b'));
+
+        const state = {
+          pin: '',
+          rtlOrder: true,
+          mirrorBack: true,
+          gridMode: 9,
+          activeBinderId: 'binder_cj_demo',
+          binders: [
+            { id: 'binder_cj_demo', brand: 'CJ', title: 'CJ Vol.144 範例卡冊', hasCover: true, cards: cjCards },
+            { id: 'binder_jh_demo', brand: 'JH', title: 'Juicy Honey Plus 範例卡冊', hasCover: true, cards: jhCards }
+          ]
+        };
+        await saveMetaToDB(state);
+        return state;
+      }
+
+      // ============================================================
+      // 3. App Runtime State
+      // ============================================================
+      let appState = null;
+      let viewMode = 'shelf';
+      let currentSheetIdx = 0;
+      let currentSide = 'front';
+      let statusFilter = 'all';
+      let sectionFilter = 'all';
+      let searchQuery = '';
+      let shelfSearchQuery = '';
+      let renderTicket = 0;
+
+      let editingCardId = null;
+      let editingCoverBinderId = null;
+      let detailViewSide = 'front';
+      let pendingScanSide = 'front';
+
+      // Single-card cropper state
+      let cropImg = null;
+      let cropZoom = 1;
+      let cropRotation = 0;
+      let cropOffsetX = 0;
+      let cropOffsetY = 0;
+      let dragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      // 3x3 Slicer state
+      let slicerImg = null;
+      let slicerScale = 1;
+      let slicerCorners = []; // 4 points in canvas coords: TL, TR, BR, BL
+      let activeCornerIdx = -1;
+
+      // PIN state
+      let pinEntry = '';
+
+      const $ = (id) => document.getElementById(id);
+      const binderSelect = $('binderSelect');
+      const pocketGrid = $('pocketGrid');
+      const binderSheet = $('binderSheet');
+      const sheetLabel = $('sheetLabel');
+      const sideBadge = $('sideBadge');
+      const slotRangeText = $('slotRangeText');
+      const prevPageBtn = $('prevPageBtn');
+      const nextPageBtn = $('nextPageBtn');
+      const flipSideBtn = $('flipSideBtn');
+      const mirrorToggleBtn = $('mirrorToggleBtn');
+      const gridToggleBtn = $('gridToggleBtn');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function getActiveBinder() {
+        if (!appState.binders.length) return null;
+        let b = appState.binders.find((x) => x.id === appState.activeBinderId);
+        if (!b) { b = appState.binders[0]; appState.activeBinderId = b.id; }
+        return b;
+      }
+
+      function getFilteredCards(binder) {
+        if (!binder) return [];
+        const q = searchQuery.trim().toLowerCase();
+        return binder.cards.filter((c) => {
+          if (statusFilter !== 'all' && c.status !== statusFilter) return false;
+          if (sectionFilter !== 'all' && c.section !== sectionFilter) return false;
+          if (q) {
+            const hay = `${c.no} ${c.talent} ${c.serial} ${c.note} ${c.section}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function mirrorSlotsForBack(slots, cols) {
+        const res = [];
+        for (let i = 0; i < slots.length; i += cols) {
+          const row = slots.slice(i, i + cols);
+          while (row.length < cols) row.push(null);
+          row.reverse();
+          res.push(...row);
+        }
+        return res;
+      }
+
+      // ============================================================
+      // 4. Async Lazy Rendering (Shelf & Active 3x3 Binder Sheet)
+      // ============================================================
+      async function renderShelf(ticket) {
+        const grid = $('shelfGrid');
+        const q = shelfSearchQuery.trim().toLowerCase();
+        const totalOwnedAll = appState.binders.reduce((s, b) => s + b.cards.filter((c) => c.status === 'owned').length, 0);
+        const totalCardsAll = appState.binders.reduce((s, b) => s + b.cards.length, 0);
+        $('shelfSummarySub').textContent = `共 ${appState.binders.length} 本卡冊｜已收集 ${totalOwnedAll} / ${totalCardsAll} 張｜點封面翻開 3×3 雙面活頁`;
+
+        const matchedBinders = appState.binders.filter((b) => {
+          if (!q) return true;
+          if (`${b.brand} ${b.title}`.toLowerCase().includes(q)) return true;
+          return b.cards.some((c) => `${c.no} ${c.talent} ${c.serial}`.toLowerCase().includes(q));
+        });
+
+        grid.innerHTML = '';
+        if (!matchedBinders.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:13px;padding:18px 0;">找不到符合搜尋條件的卡冊或卡片。</div>';
+          return;
+        }
+
+        for (const b of matchedBinders) {
+          if (ticket !== renderTicket) return;
+          const owned = b.cards.filter((c) => c.status === 'owned').length;
+          const missing = b.cards.filter((c) => c.status === 'missing').length;
+          const target = owned + missing;
+          const pct = target > 0 ? Math.round((owned / target) * 100) : 0;
+
+          const card = document.createElement('div');
+          card.className = 'folder-card';
+
+          const coverUrl = b.hasCover ? await getImageDisplayUrl(coverImgKey(b.id)) : '';
+          if (ticket !== renderTicket) return;
+
+          const coverHtml = coverUrl
+            ? `<img class="folder-cover-img" src="${coverUrl}" alt="${escapeHtml(b.title)}" loading="lazy" />`
+            : `<div class="folder-cover-empty">尚未設定盒面封面<br />點右上角「換封面」</div>`;
+
+          card.innerHTML = `
+            <div class="folder-cover-wrap">
+              <span class="folder-brand-tag">${escapeHtml(b.brand)}</span>
+              <button class="folder-cover-btn" type="button">換封面</button>
+              ${coverHtml}
+            </div>
+            <div class="folder-body">
+              <div class="folder-name">${escapeHtml(b.title)}</div>
+              <div class="folder-meta">
+                <span>已收 ${owned}/${target}</span>
+                <span style="color:#fda4af;">缺 ${missing}</span>
+              </div>
+              <div class="progress-track" style="margin:2px 0 0;"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+
+          card.querySelector('.folder-cover-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openCoverModal(b.id);
+          });
+          const openFolder = () => {
+            appState.activeBinderId = b.id;
+            currentSheetIdx = 0;
+            currentSide = 'front';
+            viewMode = 'binder';
+            if (q && !`${b.brand} ${b.title}`.toLowerCase().includes(q)) {
+              searchQuery = shelfSearchQuery;
+              $('searchInput').value = searchQuery;
+            }
+            persistAndRender();
+          };
+          card.querySelector('.folder-cover-wrap').addEventListener('click', openFolder);
+          card.querySelector('.folder-body').addEventListener('click', openFolder);
+          grid.appendChild(card);
+        }
+      }
+
+      async function renderAll() {
+        const ticket = ++renderTicket;
+        const binder = getActiveBinder();
+
+        const isShelf = viewMode === 'shelf';
+        $('shelfView').classList.toggle('hidden', !isShelf);
+        $('binderView').classList.toggle('hidden', isShelf);
+        $('pagerBar').classList.toggle('hidden', isShelf);
+        $('shelfToggleBtn').classList.toggle('active', isShelf);
+        $('shelfToggleBtn').textContent = isShelf ? '書櫃中' : '回書櫃';
+
+        if (isShelf) {
+          await renderShelf(ticket);
+          return;
+        }
+
+        // Binder dropdown
+        binderSelect.innerHTML = '';
+        appState.binders.forEach((b) => {
+          const opt = document.createElement('option');
+          opt.value = b.id;
+          opt.textContent = `[${b.brand}] ${b.title} (${b.cards.length})`;
+          if (binder && b.id === binder.id) opt.selected = true;
+          binderSelect.appendChild(opt);
+        });
+
+        if (typeof appState.rtlOrder === 'undefined') appState.rtlOrder = true;
+        $('orderToggleBtn').textContent = `順序：${appState.rtlOrder ? '3-2-1' : '1-2-3'}`;
+        $('orderToggleBtn').classList.toggle('active', !!appState.rtlOrder);
+        mirrorToggleBtn.textContent = `透明頁鏡像：${appState.mirrorBack ? '開' : '關'}`;
+        mirrorToggleBtn.classList.toggle('active', !!appState.mirrorBack);
+        gridToggleBtn.textContent = appState.gridMode === 9 ? '3×3' : '2×2';
+
+        if (!binder) {
+          $('statsNums').innerHTML = '<span class="pill pill-skip">尚無卡冊</span>';
+          $('statsPct').textContent = '0%';
+          $('progressFill').style.width = '0%';
+          pocketGrid.innerHTML = '';
+          return;
+        }
+
+        // Stats
+        const owned = binder.cards.filter((c) => c.status === 'owned').length;
+        const missing = binder.cards.filter((c) => c.status === 'missing').length;
+        const skip = binder.cards.filter((c) => c.status === 'skip').length;
+        const target = owned + missing;
+        const pct = target > 0 ? Math.round((owned / target) * 100) : 0;
+
+        $('statsNums').innerHTML = `
+          <span class="pill pill-ok">已擁有 ${owned}</span>
+          <span class="pill pill-miss">缺卡 ${missing}</span>
+          <span class="pill pill-skip">略過 ${skip}</span>
+        `;
+        $('statsPct').textContent = `${pct}% (${owned}/${target})`;
+        $('progressFill').style.width = `${pct}%`;
+
+        // Sheet pagination
+        const perSheet = appState.gridMode === 9 ? 9 : 4;
+        const cols = appState.gridMode === 9 ? 3 : 2;
+        const filtered = getFilteredCards(binder);
+        const totalSheets = Math.max(1, Math.ceil(filtered.length / perSheet));
+        if (currentSheetIdx >= totalSheets) currentSheetIdx = totalSheets - 1;
+        if (currentSheetIdx < 0) currentSheetIdx = 0;
+
+        const startIdx = currentSheetIdx * perSheet;
+        const rawSlice = filtered.slice(startIdx, startIdx + perSheet);
+        while (rawSlice.length < perSheet) rawSlice.push(null);
+
+        const shouldReverseRow = (currentSide === 'front')
+          ? !!appState.rtlOrder
+          : (appState.mirrorBack ? !appState.rtlOrder : !!appState.rtlOrder);
+
+        const displaySlots = shouldReverseRow
+          ? mirrorSlotsForBack(rawSlice, cols)
+          : rawSlice;
+
+        sheetLabel.textContent = `第 ${currentSheetIdx + 1} / ${totalSheets} 頁`;
+        const gridText = appState.gridMode === 9 ? '3×3' : '2×2';
+        const orderLabel = shouldReverseRow ? '3-2-1' : '1-2-3';
+        if (currentSide === 'front') {
+          sideBadge.textContent = `正面 ${gridText}（${orderLabel}）`;
+          sideBadge.className = 'side-badge side-front';
+          binderSheet.classList.remove('back-side');
+          flipSideBtn.textContent = '翻面看背面';
+          $('sheetHint').textContent = `正面卡頁（${orderLabel}）｜左右滑動翻頁，點擊卡位掃描或放大`;
+        } else {
+          sideBadge.textContent = `背面 ${gridText}（${orderLabel}）`;
+          sideBadge.className = 'side-badge side-back';
+          binderSheet.classList.add('back-side');
+          flipSideBtn.textContent = '翻回正面';
+          $('sheetHint').textContent = appState.mirrorBack
+            ? `背面卡頁｜透明活頁翻面鏡像排列（${orderLabel}）`
+            : `背面卡頁｜與正面同位置排列（${orderLabel}）`;
+        }
+
+        const endNum = Math.min(startIdx + perSheet, filtered.length);
+        slotRangeText.textContent = filtered.length ? `第 ${startIdx + 1}–${endNum} 格（共 ${filtered.length}）` : '無符合條件卡位';
+
+        // Load ONLY the 9 (or 4) images visible on this page asynchronously
+        const urls = await Promise.all(displaySlots.map((card) => {
+          if (!card) return Promise.resolve('');
+          const hasImg = currentSide === 'front' ? card.hasFront : card.hasBack;
+          return hasImg ? getImageDisplayUrl(cardImgKey(card.id, currentSide)) : Promise.resolve('');
+        }));
+        if (ticket !== renderTicket) return;
+
+        pocketGrid.className = `pocket-grid ${appState.gridMode === 9 ? 'grid-3x3' : 'grid-2x2'}`;
+        pocketGrid.innerHTML = '';
+
+        displaySlots.forEach((card, i) => {
+          const div = document.createElement('div');
+          if (!card) {
+            div.className = 'pocket empty-filler';
+            pocketGrid.appendChild(div);
+            return;
+          }
+
+          div.className = `pocket ${card.status}`;
+          const imgSrc = urls[i];
+          const sideTag = (card.hasFront && card.hasBack) ? '雙面' : (card.hasFront ? '僅正' : (card.hasBack ? '僅背' : '空位'));
+
+          const imgHtml = imgSrc ? `<img src="${imgSrc}" alt="${escapeHtml(card.no)}" loading="lazy" />` : '';
+          const centerHtml = !imgSrc
+            ? `<div class="pocket-center"><span class="plus-ico">+</span>${card.status === 'skip' ? '已略過' : (currentSide === 'front' ? '拍正面' : '拍背面')}</div>`
+            : '<div></div>';
+
+          div.innerHTML = `
+            ${imgHtml}
+            <div class="pocket-top">
+              <span class="card-no">#${escapeHtml(card.no)}</span>
+              <span class="card-sec sec-${escapeHtml(card.section)}">${escapeHtml(card.serial || card.section)}</span>
+            </div>
+            ${centerHtml}
+            <div class="pocket-bottom">
+              <span class="pocket-talent">${escapeHtml(card.talent || '未填寫')}</span>
+              <span class="pocket-side-dot">${sideTag}</span>
+            </div>
+          `;
+          div.addEventListener('click', () => openCardModal(card.id, currentSide));
+          pocketGrid.appendChild(div);
+        });
+
+        prevPageBtn.disabled = currentSheetIdx === 0 && currentSide === 'front';
+        nextPageBtn.disabled = currentSheetIdx === totalSheets - 1 && currentSide === 'back';
+      }
+
+      function persistAndRender() {
+        saveMetaToDB(appState);
+        renderAll();
+      }
+
+      function animateFlipAndRender(fn) {
+        binderSheet.classList.add('flipping');
+        setTimeout(() => {
+          fn();
+          renderAll();
+          binderSheet.classList.remove('flipping');
+        }, 120);
+      }
+
+      function goNextFace() {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const perSheet = appState.gridMode === 9 ? 9 : 4;
+        const totalSheets = Math.max(1, Math.ceil(getFilteredCards(binder).length / perSheet));
+        if (currentSide === 'front') animateFlipAndRender(() => { currentSide = 'back'; });
+        else if (currentSheetIdx < totalSheets - 1) animateFlipAndRender(() => { currentSheetIdx++; currentSide = 'front'; });
+      }
+
+      function goPrevFace() {
+        if (currentSide === 'back') animateFlipAndRender(() => { currentSide = 'front'; });
+        else if (currentSheetIdx > 0) animateFlipAndRender(() => { currentSheetIdx--; currentSide = 'back'; });
+      }
+
+      function flipCurrentSheet() {
+        animateFlipAndRender(() => { currentSide = currentSide === 'front' ? 'back' : 'front'; });
+      }
+
+      // ============================================================
+      // 5. Card Detail Modal & Single-Card Cropper
+      // ============================================================
+      async function renderDetailPreview(card) {
+        const hasImg = detailViewSide === 'front' ? card.hasFront : card.hasBack;
+        $('viewFrontTab').classList.toggle('active', detailViewSide === 'front');
+        $('viewBackTab').classList.toggle('active', detailViewSide === 'back');
+        const imgSrc = hasImg ? await getImageDisplayUrl(cardImgKey(card.id, detailViewSide)) : '';
+        if (imgSrc) {
+          $('detailCardImg').src = imgSrc;
+          $('detailCardImg').style.display = 'block';
+          $('detailEmpty').style.display = 'none';
+        } else {
+          $('detailCardImg').style.display = 'none';
+          $('detailEmpty').style.display = 'block';
+          $('detailEmpty').innerHTML = `尚未掃描${detailViewSide === 'front' ? '正面' : '背面'}圖片<br />點下方按鈕拍照或上傳`;
+        }
+      }
+
+      function openCardModal(cardId, startSide) {
+        const binder = getActiveBinder();
+        const card = binder && binder.cards.find((c) => c.id === cardId);
+        if (!card) return;
+        editingCardId = cardId;
+        detailViewSide = startSide || 'front';
+
+        $('cardModalTitle').textContent = `卡位 #${card.no}`;
+        $('editCardNo').value = card.no;
+        $('editSection').value = card.section || 'Regular';
+        $('editTalent').value = card.talent || '';
+        $('editSerial').value = card.serial || '';
+        $('editStatus').value = card.status || 'missing';
+        $('editNote').value = card.note || '';
+
+        renderDetailPreview(card);
+        $('cardModal').classList.add('open');
+      }
+
+      const cropCanvas = $('cropCanvas');
+      const cropCtx = cropCanvas.getContext('2d');
+
+      function openCropper(file, side) {
+        pendingScanSide = side;
+        $('cropModalTitle').textContent = `裁切${side === 'front' ? '正面' : '背面'}卡片（63×88mm）`;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          cropImg = img;
+          cropRotation = 0;
+          cropOffsetX = 0;
+          cropOffsetY = 0;
+          const scaleX = cropCanvas.width / img.width;
+          const scaleY = cropCanvas.height / img.height;
+          cropZoom = Math.max(scaleX, scaleY);
+          $('cropZoom').min = (Math.min(scaleX, scaleY) * 0.6).toFixed(2);
+          $('cropZoom').max = (Math.max(scaleX, scaleY) * 3.5).toFixed(2);
+          $('cropZoom').value = cropZoom.toFixed(2);
+          drawCropCanvas();
+          $('cropModal').classList.add('open');
+        };
+        img.src = url;
+      }
+
+      function drawCropCanvas() {
+        if (!cropImg) return;
+        const w = cropCanvas.width, h = cropCanvas.height;
+        cropCtx.clearRect(0, 0, w, h);
+        cropCtx.fillStyle = '#050608';
+        cropCtx.fillRect(0, 0, w, h);
+        cropCtx.save();
+        cropCtx.translate(w / 2 + cropOffsetX, h / 2 + cropOffsetY);
+        cropCtx.rotate((cropRotation * Math.PI) / 180);
+        cropCtx.scale(cropZoom, cropZoom);
+        cropCtx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
+        cropCtx.restore();
+        cropCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+        cropCtx.lineWidth = 1;
+        cropCtx.beginPath();
+        cropCtx.moveTo(w / 3, 0); cropCtx.lineTo(w / 3, h);
+        cropCtx.moveTo((w * 2) / 3, 0); cropCtx.lineTo((w * 2) / 3, h);
+        cropCtx.moveTo(0, h / 3); cropCtx.lineTo(w, h / 3);
+        cropCtx.moveTo(0, (h * 2) / 3); cropCtx.lineTo(w, (h * 2) / 3);
+        cropCtx.stroke();
+      }
+
+      async function exportCroppedBlob() {
+        const out = document.createElement('canvas');
+        out.width = 540;
+        out.height = 754;
+        const ctx = out.getContext('2d');
+        const ratio = out.width / cropCanvas.width;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.save();
+        ctx.translate(out.width / 2 + cropOffsetX * ratio, out.height / 2 + cropOffsetY * ratio);
+        ctx.rotate((cropRotation * Math.PI) / 180);
+        ctx.scale(cropZoom * ratio, cropZoom * ratio);
+        ctx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
+        ctx.restore();
+        return canvasToCompactBlob(out, 0.78);
+      }
+
+      cropCanvas.addEventListener('pointerdown', (e) => {
+        cropCanvas.setPointerCapture(e.pointerId);
+        dragging = true;
+        dragStartX = e.clientX - cropOffsetX;
+        dragStartY = e.clientY - cropOffsetY;
+      });
+      cropCanvas.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        cropOffsetX = e.clientX - dragStartX;
+        cropOffsetY = e.clientY - dragStartY;
+        drawCropCanvas();
+      });
+      cropCanvas.addEventListener('pointerup', () => { dragging = false; });
+      cropCanvas.addEventListener('pointercancel', () => { dragging = false; });
+
+      $('cropZoom').addEventListener('input', (e) => { cropZoom = parseFloat(e.target.value); drawCropCanvas(); });
+      $('cropRotateBtn').addEventListener('click', () => { cropRotation = (cropRotation + 90) % 360; drawCropCanvas(); });
+      $('cropResetBtn').addEventListener('click', () => {
+        if (!cropImg) return;
+        cropRotation = 0; cropOffsetX = 0; cropOffsetY = 0;
+        cropZoom = Math.max(cropCanvas.width / cropImg.width, cropCanvas.height / cropImg.height);
+        $('cropZoom').value = cropZoom.toFixed(2);
+        drawCropCanvas();
+      });
+      $('cancelCropBtn').addEventListener('click', () => $('cropModal').classList.remove('open'));
+      $('confirmCropBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        const card = binder && binder.cards.find((c) => c.id === editingCardId);
+        if (!card) return;
+        const blob = await exportCroppedBlob();
+        await putImageBlob(cardImgKey(card.id, pendingScanSide), blob);
+        if (pendingScanSide === 'front') card.hasFront = true;
+        else card.hasBack = true;
+        if (card.status === 'missing') { card.status = 'owned'; $('editStatus').value = 'owned'; }
+        detailViewSide = pendingScanSide;
+        await renderDetailPreview(card);
+        $('cropModal').classList.remove('open');
+        persistAndRender();
+        showToast(`已存入${pendingScanSide === 'front' ? '正面' : '背面'}（${Math.round(blob.size / 1024)} KB）`);
+      });
+
+      // ============================================================
+      // 6. Batch Auto-Pair & 4-Corner Perspective 3x3 Sheet Slicer
+      // ============================================================
+      function setBatchTab(tab) {
+        const isPair = tab === 'pair';
+        $('tabAutoPair').classList.toggle('active', isPair);
+        $('tabSheetSlice').classList.toggle('active', !isPair);
+        $('panelAutoPair').classList.toggle('hidden', !isPair);
+        $('panelSheetSlice').classList.toggle('hidden', isPair);
+      }
+
+      $('batchImportBtn').addEventListener('click', () => {
+        setBatchTab('pair');
+        $('batchProgressBox').classList.add('hidden');
+        $('batchImportModal').classList.add('open');
+      });
+      $('closeBatchImportBtn').addEventListener('click', () => $('batchImportModal').classList.remove('open'));
+      $('tabAutoPair').addEventListener('click', () => setBatchTab('pair'));
+      $('tabSheetSlice').addEventListener('click', () => setBatchTab('slice'));
+
+      $('pickBatchFilesBtn').addEventListener('click', () => {
+        $('batchFilesInput').value = '';
+        $('batchFilesInput').click();
+      });
+
+      $('batchFilesInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        if (!files.length) return;
+        const binder = getActiveBinder();
+        if (!binder) return;
+
+        const mode = $('pairModeSelect').value; // duplex | front | back
+        const startOpt = $('pairStartSelect').value;
+        const perSheet = appState.gridMode === 9 ? 9 : 4;
+
+        let startIdx = 0;
+        if (startOpt === 'currentSheet') {
+          startIdx = currentSheetIdx * perSheet;
+        } else {
+          const firstMiss = binder.cards.findIndex((c) => c.status === 'missing');
+          startIdx = firstMiss >= 0 ? firstMiss : binder.cards.length;
+        }
+
+        const neededCards = mode === 'duplex' ? Math.ceil(files.length / 2) : files.length;
+        while (binder.cards.length < startIdx + neededCards) {
+          const n = binder.cards.length + 1;
+          binder.cards.push({
+            id: 'c_' + Date.now() + '_' + n + '_' + Math.random().toString(36).slice(2, 5),
+            no: String(n).padStart(2, '0'),
+            section: 'Regular', talent: '', serial: '',
+            status: 'missing', note: '', hasFront: false, hasBack: false
+          });
+        }
+
+        $('batchProgressBox').classList.remove('hidden');
+        let done = 0;
+        for (let i = 0; i < files.length; i++) {
+          const cardIdx = mode === 'duplex' ? startIdx + Math.floor(i / 2) : startIdx + i;
+          const side = mode === 'duplex' ? (i % 2 === 0 ? 'front' : 'back') : mode;
+          const card = binder.cards[cardIdx];
+          try {
+            const blob = await compressFileToCardBlob(files[i]);
+            await putImageBlob(cardImgKey(card.id, side), blob);
+            if (side === 'front') card.hasFront = true;
+            else card.hasBack = true;
+            if (card.status === 'missing') card.status = 'owned';
+          } catch {}
+          done++;
+          const pct = Math.round((done / files.length) * 100);
+          $('batchProgressFill').style.width = `${pct}%`;
+          $('batchProgressText').textContent = `正在壓縮並寫入本機：${done} / ${files.length}（${pct}%）`;
+          if (done % 6 === 0) await new Promise((r) => setTimeout(r, 0));
+        }
+
+        await saveMetaToDB(appState);
+        $('batchImportModal').classList.remove('open');
+        renderAll();
+        showToast(`批次匯入完成：共處理 ${done} 張圖片（${neededCards} 張卡）`);
+      });
+
+      // --- 3x3 Sheet 4-Corner Perspective Slicer ---
+      const slicerCanvas = $('slicerCanvas');
+      const slicerCtx = slicerCanvas.getContext('2d');
+
+      function drawSlicer() {
+        slicerCtx.clearRect(0, 0, slicerCanvas.width, slicerCanvas.height);
+        slicerCtx.fillStyle = '#050608';
+        slicerCtx.fillRect(0, 0, slicerCanvas.width, slicerCanvas.height);
+        if (!slicerImg) {
+          slicerCtx.fillStyle = '#64748b';
+          slicerCtx.font = '13px sans-serif';
+          slicerCtx.textAlign = 'center';
+          slicerCtx.fillText('尚未載入整頁 3×3 照片', slicerCanvas.width / 2, slicerCanvas.height / 2);
+          return;
+        }
+        slicerCtx.drawImage(slicerImg, 0, 0, slicerCanvas.width, slicerCanvas.height);
+
+        const [tl, tr, br, bl] = slicerCorners;
+        // Draw quad + 3x3 bilinear grid lines
+        slicerCtx.strokeStyle = '#e11d48';
+        slicerCtx.lineWidth = 2;
+        slicerCtx.beginPath();
+        slicerCtx.moveTo(tl.x, tl.y); slicerCtx.lineTo(tr.x, tr.y);
+        slicerCtx.lineTo(br.x, br.y); slicerCtx.lineTo(bl.x, bl.y);
+        slicerCtx.closePath();
+        slicerCtx.stroke();
+
+        slicerCtx.strokeStyle = 'rgba(252, 211, 77, 0.85)';
+        slicerCtx.lineWidth = 1.2;
+        for (let k = 1; k <= 2; k++) {
+          const t = k / 3;
+          // vertical grid line
+          const topX = tl.x + (tr.x - tl.x) * t, topY = tl.y + (tr.y - tl.y) * t;
+          const botX = bl.x + (br.x - bl.x) * t, botY = bl.y + (br.y - bl.y) * t;
+          slicerCtx.beginPath(); slicerCtx.moveTo(topX, topY); slicerCtx.lineTo(botX, botY); slicerCtx.stroke();
+          // horizontal grid line
+          const lX = tl.x + (bl.x - tl.x) * t, lY = tl.y + (bl.y - tl.y) * t;
+          const rX = tr.x + (br.x - tr.x) * t, rY = tr.y + (br.y - tr.y) * t;
+          slicerCtx.beginPath(); slicerCtx.moveTo(lX, lY); slicerCtx.lineTo(rX, rY); slicerCtx.stroke();
+        }
+
+        // Draggable corner handles
+        slicerCorners.forEach((pt, idx) => {
+          slicerCtx.fillStyle = idx === activeCornerIdx ? '#fcd34d' : '#e11d48';
+          slicerCtx.beginPath();
+          slicerCtx.arc(pt.x, pt.y, 10, 0, Math.PI * 2);
+          slicerCtx.fill();
+          slicerCtx.strokeStyle = '#fff';
+          slicerCtx.lineWidth = 2;
+          slicerCtx.stroke();
+        });
+      }
+
+      function getCanvasPoint(e) {
+        const rect = slicerCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * slicerCanvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * slicerCanvas.height
+        };
+      }
+
+      slicerCanvas.addEventListener('pointerdown', (e) => {
+        if (!slicerImg) return;
+        const p = getCanvasPoint(e);
+        let best = -1, bestDist = 32;
+        slicerCorners.forEach((c, idx) => {
+          const d = Math.hypot(c.x - p.x, c.y - p.y);
+          if (d < bestDist) { bestDist = d; best = idx; }
+        });
+        if (best >= 0) {
+          activeCornerIdx = best;
+          slicerCanvas.setPointerCapture(e.pointerId);
+          drawSlicer();
+        }
+      });
+      slicerCanvas.addEventListener('pointermove', (e) => {
+        if (activeCornerIdx < 0 || !slicerImg) return;
+        const p = getCanvasPoint(e);
+        slicerCorners[activeCornerIdx] = {
+          x: Math.max(0, Math.min(slicerCanvas.width, p.x)),
+          y: Math.max(0, Math.min(slicerCanvas.height, p.y))
+        };
+        drawSlicer();
+      });
+      slicerCanvas.addEventListener('pointerup', () => { activeCornerIdx = -1; drawSlicer(); });
+      slicerCanvas.addEventListener('pointercancel', () => { activeCornerIdx = -1; drawSlicer(); });
+
+      $('sliceGapRange').addEventListener('input', (e) => {
+        $('sliceGapVal').textContent = e.target.value + '%';
+      });
+
+      $('pickSlicePhotoBtn').addEventListener('click', () => {
+        $('slicePhotoInput').value = '';
+        $('slicePhotoInput').click();
+      });
+
+      $('slicePhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          slicerImg = img;
+          const maxW = 460, maxH = 340;
+          slicerScale = Math.min(maxW / img.width, maxH / img.height, 1);
+          slicerCanvas.width = Math.round(img.width * slicerScale);
+          slicerCanvas.height = Math.round(img.height * slicerScale);
+          const padX = slicerCanvas.width * 0.06;
+          const padY = slicerCanvas.height * 0.06;
+          slicerCorners = [
+            { x: padX, y: padY },
+            { x: slicerCanvas.width - padX, y: padY },
+            { x: slicerCanvas.width - padX, y: slicerCanvas.height - padY },
+            { x: padX, y: slicerCanvas.height - padY }
+          ];
+          $('runSliceImportBtn').disabled = false;
+          drawSlicer();
+        };
+        img.src = url;
+      });
+
+      // Bilinear perspective warp of one cell (u0..u1, v0..v1) from quad into a 540x754 card canvas
+      function warpCellToCanvas(srcImgData, srcW, srcH, quadImgPts, u0, u1, v0, v1, outW, outH) {
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        const outCtx = outCanvas.getContext('2d');
+        const outData = outCtx.createImageData(outW, outH);
+        const dst = outData.data;
+        const src = srcImgData.data;
+        const [tl, tr, br, bl] = quadImgPts;
+
+        for (let y = 0; y < outH; y++) {
+          const v = v0 + (y / (outH - 1)) * (v1 - v0);
+          const lx = tl.x + (bl.x - tl.x) * v;
+          const ly = tl.y + (bl.y - tl.y) * v;
+          const rx = tr.x + (br.x - tr.x) * v;
+          const ry = tr.y + (br.y - tr.y) * v;
+          for (let x = 0; x < outW; x++) {
+            const u = u0 + (x / (outW - 1)) * (u1 - u0);
+            const sx = Math.round(lx + (rx - lx) * u);
+            const sy = Math.round(ly + (ry - ly) * u);
+            const di = (y * outW + x) * 4;
+            if (sx >= 0 && sx < srcW && sy >= 0 && sy < srcH) {
+              const si = (sy * srcW + sx) * 4;
+              dst[di] = src[si];
+              dst[di + 1] = src[si + 1];
+              dst[di + 2] = src[si + 2];
+              dst[di + 3] = 255;
+            } else {
+              dst[di] = 0; dst[di + 1] = 0; dst[di + 2] = 0; dst[di + 3] = 255;
+            }
+          }
+        }
+        outCtx.putImageData(outData, 0, 0);
+        return outCanvas;
+      }
+
+      $('runSliceImportBtn').addEventListener('click', async () => {
+        if (!slicerImg) return;
+        const binder = getActiveBinder();
+        if (!binder) return;
+
+        $('runSliceImportBtn').disabled = true;
+        $('runSliceImportBtn').textContent = '正在透視拉正並切出 9 張...';
+        await new Promise((r) => setTimeout(r, 20));
+
+        // Downscale source image to <= 1800px for fast warp on iPhone
+        const maxDim = 1800;
+        const workScale = Math.min(maxDim / slicerImg.width, maxDim / slicerImg.height, 1);
+        const sw = Math.round(slicerImg.width * workScale);
+        const sh = Math.round(slicerImg.height * workScale);
+        const tmp = document.createElement('canvas');
+        tmp.width = sw; tmp.height = sh;
+        const tctx = tmp.getContext('2d');
+        tctx.drawImage(slicerImg, 0, 0, sw, sh);
+        const srcData = tctx.getImageData(0, 0, sw, sh);
+
+        const quadPts = slicerCorners.map((pt) => ({
+          x: (pt.x / slicerCanvas.width) * sw,
+          y: (pt.y / slicerCanvas.height) * sh
+        }));
+
+        const side = $('sliceSideSelect').value;
+        const gap = (parseInt($('sliceGapRange').value, 10) || 0) / 100;
+        const startIdx = currentSheetIdx * 9;
+
+        while (binder.cards.length < startIdx + 9) {
+          const n = binder.cards.length + 1;
+          binder.cards.push({
+            id: 'c_' + Date.now() + '_' + n,
+            no: String(n).padStart(2, '0'),
+            section: 'Regular', talent: '', serial: '',
+            status: 'missing', note: '', hasFront: false, hasBack: false
+          });
+        }
+
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 3; col++) {
+            const cellU0 = (col + gap) / 3;
+            const cellU1 = (col + 1 - gap) / 3;
+            const cellV0 = (row + gap) / 3;
+            const cellV1 = (row + 1 - gap) / 3;
+            // Match current 3x3 row direction (RTL 3-2-1 front -> LTR 1-2-3 back when mirrored)
+            const reversePhotoCols = side === 'front' ? !!appState.rtlOrder : !appState.rtlOrder;
+            const targetCol = reversePhotoCols ? (2 - col) : col;
+            const targetCard = binder.cards[startIdx + row * 3 + targetCol];
+            const cardCanvas = warpCellToCanvas(srcData, sw, sh, quadPts, cellU0, cellU1, cellV0, cellV1, 540, 754);
+            const blob = await canvasToCompactBlob(cardCanvas, 0.78);
+            await putImageBlob(cardImgKey(targetCard.id, side), blob);
+            if (side === 'front') targetCard.hasFront = true;
+            else targetCard.hasBack = true;
+            if (targetCard.status === 'missing') targetCard.status = 'owned';
+          }
+        }
+
+        $('runSliceImportBtn').disabled = false;
+        $('runSliceImportBtn').textContent = '自動透視拉正並切成 9 張填入目前這頁';
+        await saveMetaToDB(appState);
+        $('batchImportModal').classList.remove('open');
+        currentSide = side;
+        renderAll();
+        showToast(`已自動切出 9 張並填入第 ${currentSheetIdx + 1} 頁${side === 'front' ? '正面' : '背面'}`);
+      });
+
+      // ============================================================
+      // 7. Folder Cover & Online Box Search
+      // ============================================================
+      function buildDefaultCoverQuery(binder) {
+        const cleanTitle = (binder.title || '').replace(/範例卡冊/g, '').trim();
+        if (binder.brand === 'CJ') return `CJ SEXY CARD ${cleanTitle} BOX`.trim();
+        if (binder.brand === 'JH') return `Juicy Honey ${cleanTitle} BOX`.trim();
+        return `${cleanTitle} trading card box cover`.trim();
+      }
+
+      async function renderCoverPreview(binder) {
+        const url = (binder && binder.hasCover) ? await getImageDisplayUrl(coverImgKey(binder.id)) : '';
+        if (url) {
+          $('coverPreviewImg').src = url;
+          $('coverPreviewImg').style.display = 'block';
+          $('coverPreviewEmpty').style.display = 'none';
+        } else {
+          $('coverPreviewImg').style.display = 'none';
+          $('coverPreviewEmpty').style.display = 'block';
+        }
+      }
+
+      async function openCoverModal(binderId) {
+        const binder = appState.binders.find((b) => b.id === binderId) || getActiveBinder();
+        if (!binder) return;
+        editingCoverBinderId = binder.id;
+        $('coverModalTitle').textContent = `封面設定：${binder.title}`;
+        $('coverSearchQuery').value = buildDefaultCoverQuery(binder);
+        const raw = binder.hasCover ? await getImageRaw(coverImgKey(binder.id)) : null;
+        $('coverUrlInput').value = (typeof raw === 'string' && raw.startsWith('http')) ? raw : '';
+        await renderCoverPreview(binder);
+        $('coverModal').classList.add('open');
+      }
+
+      function compressCoverToBlob(fileOrBlob) {
+        return new Promise((resolve, reject) => {
+          const loadFromSrc = (imgSrc, isObjUrl) => {
+            const img = new Image();
+            img.onload = async () => {
+              if (isObjUrl) URL.revokeObjectURL(imgSrc);
+              const maxSide = 600;
+              const scale = Math.min(maxSide / img.width, maxSide / img.height, 1);
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#0d1016';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(await canvasToCompactBlob(canvas, 0.84));
+            };
+            img.onerror = () => {
+              if (isObjUrl) {
+                URL.revokeObjectURL(imgSrc);
+                // Fallback to FileReader DataURL for iOS Safari edge cases
+                const reader = new FileReader();
+                reader.onload = () => loadFromSrc(reader.result, false);
+                reader.onerror = () => reject(new Error('load failed'));
+                reader.readAsDataURL(fileOrBlob);
+              } else {
+                reject(new Error('load failed'));
+              }
+            };
+            img.src = imgSrc;
+          };
+          try {
+            loadFromSrc(URL.createObjectURL(fileOrBlob), true);
+          } catch {
+            const reader = new FileReader();
+            reader.onload = () => loadFromSrc(reader.result, false);
+            reader.onerror = () => reject(new Error('read failed'));
+            reader.readAsDataURL(fileOrBlob);
+          }
+        });
+      }
+
+      async function setBinderCover(blobOrUrl) {
+        const binder = appState.binders.find((b) => b.id === editingCoverBinderId);
+        if (!binder) return;
+        if (blobOrUrl) {
+          await putImageBlob(coverImgKey(binder.id), blobOrUrl);
+          binder.hasCover = true;
+        } else {
+          await deleteImageBlob(coverImgKey(binder.id));
+          binder.hasCover = false;
+        }
+        await renderCoverPreview(binder);
+        persistAndRender();
+      }
+
+      // ============================================================
+      // 8. Per-Binder & Full Backup Export / Import
+      // ============================================================
+      async function exportSingleBinder(binder) {
+        showToast('正在打包這本卡冊，請稍候...');
+        const images = {};
+        if (binder.hasCover) {
+          const raw = await getImageRaw(coverImgKey(binder.id));
+          if (raw) images.cover = await blobToDataUrl(raw);
+        }
+        for (const c of binder.cards) {
+          if (c.hasFront) {
+            const raw = await getImageRaw(cardImgKey(c.id, 'front'));
+            if (raw) images[c.id + ':front'] = await blobToDataUrl(raw);
+          }
+          if (c.hasBack) {
+            const raw = await getImageRaw(cardImgKey(c.id, 'back'));
+            if (raw) images[c.id + ':back'] = await blobToDataUrl(raw);
+          }
+        }
+        const payload = { format: 'pcb-single-binder-v2', binder, images };
+        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = binder.title.replace(/[^\w\u4e00-\u9fa5-]+/g, '_').slice(0, 32) || 'binder';
+        a.href = url;
+        a.download = `${safeName}-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`已匯出「${binder.title}」（${(blob.size / 1024 / 1024).toFixed(1)} MB）`);
+      }
+
+      async function importSingleBinderFile(file) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || parsed.format !== 'pcb-single-binder-v2' || !parsed.binder) {
+            showToast('這不是單本卡冊備份檔，請改用「還原全部備份」');
+            return;
+          }
+          const b = parsed.binder;
+          const imgs = parsed.images || {};
+          // Generate fresh ID if duplicate exists to avoid overwriting
+          const exists = appState.binders.some((x) => x.id === b.id);
+          if (exists) {
+            b.id = 'b_' + Date.now();
+            b.title = b.title + ' (匯入)';
+          }
+          if (b.hasCover && imgs.cover) {
+            await putImageBlob(coverImgKey(b.id), await dataUrlToBlob(imgs.cover));
+          }
+          for (const c of b.cards) {
+            const oldId = c.id;
+            if (exists) c.id = 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            if (c.hasFront && imgs[oldId + ':front']) {
+              await putImageBlob(cardImgKey(c.id, 'front'), await dataUrlToBlob(imgs[oldId + ':front']));
+            }
+            if (c.hasBack && imgs[oldId + ':back']) {
+              await putImageBlob(cardImgKey(c.id, 'back'), await dataUrlToBlob(imgs[oldId + ':back']));
+            }
+          }
+          appState.binders.push(b);
+          appState.activeBinderId = b.id;
+          await saveMetaToDB(appState);
+          $('settingsModal').classList.remove('open');
+          renderAll();
+          showToast(`已合併匯入「${b.title}」`);
+        } catch {
+          showToast('單本備份檔格式不正確');
+        }
+      }
+
+      // ============================================================
+      // 9. PIN Screen & Global Event Wiring
+      // ============================================================
+      function buildPinPad() {
+        const pad = $('pinPad');
+        const keys = ['1','2','3','4','5','6','7','8','9','清除','0','⌫'];
+        pad.innerHTML = '';
+        keys.forEach((k) => {
+          const btn = document.createElement('button');
+          btn.className = 'pin-key';
+          btn.textContent = k;
+          btn.addEventListener('click', () => {
+            if (k === '清除') pinEntry = '';
+            else if (k === '⌫') pinEntry = pinEntry.slice(0, -1);
+            else if (pinEntry.length < 4) pinEntry += k;
+            updatePinDots();
+            if (pinEntry.length === 4) {
+              if (pinEntry === appState.pin) {
+                $('pinScreen').classList.remove('open');
+                pinEntry = '';
+                updatePinDots();
+              } else {
+                $('pinMsg').textContent = 'PIN 碼錯誤，請重試';
+                pinEntry = '';
+                setTimeout(updatePinDots, 180);
+              }
+            }
+          });
+          pad.appendChild(btn);
+        });
+      }
+
+      function updatePinDots() {
+        const dots = $('pinDots').children;
+        for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('filled', i < pinEntry.length);
+      }
+
+      $('shelfToggleBtn').addEventListener('click', () => {
+        viewMode = viewMode === 'shelf' ? 'binder' : 'shelf';
+        renderAll();
+      });
+      $('shelfSearchInput').addEventListener('input', (e) => { shelfSearchQuery = e.target.value; renderAll(); });
+      $('shelfNewBinderBtn').addEventListener('click', () => $('newBinderModal').classList.add('open'));
+      $('shelfImportSingleBtn').addEventListener('click', () => {
+        $('singleBinderFileInput').value = '';
+        $('singleBinderFileInput').click();
+      });
+
+      binderSelect.addEventListener('change', () => {
+        appState.activeBinderId = binderSelect.value;
+        currentSheetIdx = 0;
+        currentSide = 'front';
+        persistAndRender();
+      });
+      $('editCoverBtn').addEventListener('click', () => { const b = getActiveBinder(); if (b) openCoverModal(b.id); });
+
+      document.querySelectorAll('.filter-chip[data-status]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip[data-status]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          statusFilter = btn.dataset.status;
+          currentSheetIdx = 0;
+          currentSide = 'front';
+          renderAll();
+        });
+      });
+      $('sectionFilter').addEventListener('change', (e) => { sectionFilter = e.target.value; currentSheetIdx = 0; currentSide = 'front'; renderAll(); });
+      $('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; currentSheetIdx = 0; renderAll(); });
+
+      $('orderToggleBtn').addEventListener('click', () => {
+        appState.rtlOrder = !appState.rtlOrder;
+        persistAndRender();
+        showToast(appState.rtlOrder ? '已切換為 3-2-1 / 6-5-4 / 9-8-7 順序' : '已切換為 1-2-3 / 4-5-6 / 7-8-9 順序');
+      });
+
+      // --- Full-Screen Zoom Lightbox Logic ---
+      let lbScale = 1, lbX = 0, lbY = 0;
+      let lbPointers = new Map();
+      let lbStartDist = 0, lbStartScale = 1;
+      let lbPanStartX = 0, lbPanStartY = 0, lbPanOrigX = 0, lbPanOrigY = 0;
+      let lbLastTap = 0;
+
+      function applyLightboxTransform() {
+        $('lightboxImg').style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale})`;
+        $('lightboxZoomPct').textContent = `${Math.round(lbScale * 100)}%`;
+      }
+
+      function resetLightboxTransform() {
+        lbScale = 1; lbX = 0; lbY = 0;
+        applyLightboxTransform();
+      }
+
+      async function openLightboxForCurrentCard() {
+        const c = getActiveBinder()?.cards.find((x) => x.id === editingCardId);
+        if (!c) return;
+        const hasImg = detailViewSide === 'front' ? c.hasFront : c.hasBack;
+        if (!hasImg) { showToast('這一面尚未掃描圖片'); return; }
+        const url = await getImageDisplayUrl(cardImgKey(c.id, detailViewSide));
+        if (!url) return;
+        $('lightboxImg').src = url;
+        $('lightboxTitle').textContent = `#${c.no} ${detailViewSide === 'front' ? '正面' : '背面'}${c.talent ? ' · ' + c.talent : ''}`;
+        $('lightboxFlipBtn').textContent = detailViewSide === 'front' ? '翻面看背面' : '翻回正面';
+        resetLightboxTransform();
+        $('lightboxModal').classList.add('open');
+      }
+
+      $('openZoomBtn').addEventListener('click', openLightboxForCurrentCard);
+      $('closeLightboxBtn').addEventListener('click', () => $('lightboxModal').classList.remove('open'));
+      $('zoomInBtn').addEventListener('click', () => { lbScale = Math.min(4, +(lbScale + 0.5).toFixed(2)); applyLightboxTransform(); });
+      $('zoomOutBtn').addEventListener('click', () => {
+        lbScale = Math.max(1, +(lbScale - 0.5).toFixed(2));
+        if (lbScale === 1) { lbX = 0; lbY = 0; }
+        applyLightboxTransform();
+      });
+      $('zoomResetBtn').addEventListener('click', resetLightboxTransform);
+      $('lightboxFlipBtn').addEventListener('click', async () => {
+        const c = getActiveBinder()?.cards.find((x) => x.id === editingCardId);
+        if (!c) return;
+        const nextSide = detailViewSide === 'front' ? 'back' : 'front';
+        const hasNext = nextSide === 'front' ? c.hasFront : c.hasBack;
+        if (!hasNext) { showToast(`${nextSide === 'front' ? '正面' : '背面'}尚未掃描圖片`); return; }
+        detailViewSide = nextSide;
+        await renderDetailPreview(c);
+        await openLightboxForCurrentCard();
+      });
+
+      const lbStage = $('lightboxStage');
+      lbStage.addEventListener('pointerdown', (e) => {
+        lbStage.setPointerCapture(e.pointerId);
+        lbPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (lbPointers.size === 1) {
+          const now = Date.now();
+          if (now - lbLastTap < 280) {
+            if (lbScale > 1.1) resetLightboxTransform();
+            else { lbScale = 2.2; lbX = 0; lbY = 0; applyLightboxTransform(); }
+            lbLastTap = 0;
+          } else {
+            lbLastTap = now;
+          }
+          lbPanStartX = e.clientX; lbPanStartY = e.clientY;
+          lbPanOrigX = lbX; lbPanOrigY = lbY;
+        } else if (lbPointers.size === 2) {
+          const pts = Array.from(lbPointers.values());
+          lbStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+          lbStartScale = lbScale;
+        }
+      });
+      lbStage.addEventListener('pointermove', (e) => {
+        if (!lbPointers.has(e.pointerId)) return;
+        lbPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (lbPointers.size === 2) {
+          const pts = Array.from(lbPointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          lbScale = Math.max(1, Math.min(4, lbStartScale * (dist / lbStartDist)));
+          if (lbScale === 1) { lbX = 0; lbY = 0; }
+          applyLightboxTransform();
+        } else if (lbPointers.size === 1 && lbScale > 1) {
+          lbX = lbPanOrigX + (e.clientX - lbPanStartX);
+          lbY = lbPanOrigY + (e.clientY - lbPanStartY);
+          applyLightboxTransform();
+        }
+      });
+      const endLbPointer = (e) => { lbPointers.delete(e.pointerId); };
+      lbStage.addEventListener('pointerup', endLbPointer);
+      lbStage.addEventListener('pointercancel', endLbPointer);
+      lbStage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.25 : -0.25;
+        lbScale = Math.max(1, Math.min(4, +(lbScale + delta).toFixed(2)));
+        if (lbScale === 1) { lbX = 0; lbY = 0; }
+        applyLightboxTransform();
+      }, { passive: false });
+
+      mirrorToggleBtn.addEventListener('click', () => {
+        appState.mirrorBack = !appState.mirrorBack;
+        persistAndRender();
+        showToast(appState.mirrorBack ? '已開啟透明卡頁鏡像（3-2-1）' : '已切換為同位置對齊（1-2-3）');
+      });
+      gridToggleBtn.addEventListener('click', () => { appState.gridMode = appState.gridMode === 9 ? 4 : 9; currentSheetIdx = 0; persistAndRender(); });
+      prevPageBtn.addEventListener('click', goPrevFace);
+      nextPageBtn.addEventListener('click', goNextFace);
+      flipSideBtn.addEventListener('click', flipCurrentSheet);
+
+      // Swipe on binder stage
+      let touchStartX = 0, touchStartY = 0;
+      $('binderStage').addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
+      }, { passive: true });
+      $('binderStage').addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goNextFace();
+          else goPrevFace();
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        if (viewMode !== 'binder' || document.querySelector('.modal-backdrop.open') || $('pinScreen').classList.contains('open')) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.key === 'ArrowRight') goNextFace();
+        else if (e.key === 'ArrowLeft') goPrevFace();
+        else if (e.key === ' ') { e.preventDefault(); flipCurrentSheet(); }
+      });
+
+      $('blurBtn').addEventListener('click', () => {
+        document.body.classList.toggle('privacy-blur');
+        const active = document.body.classList.contains('privacy-blur');
+        $('blurBtn').classList.toggle('active', active);
+        $('blurBtn').textContent = active ? '已模糊' : '模糊';
+      });
+
+      $('copyMissingBtn').addEventListener('click', () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const missing = binder.cards.filter((c) => c.status === 'missing');
+        if (!missing.length) { showToast('這本卡冊目前沒有缺卡'); return; }
+        const text = `【${binder.title} 缺卡清單（共 ${missing.length} 張）】\n` +
+          missing.map((c) => `#${c.no}${c.talent ? ' ' + c.talent : ''} (${c.section})`).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`已複製 ${missing.length} 張缺卡清單`)).catch(() => fallbackCopy(text, missing.length));
+        } else { fallbackCopy(text, missing.length); }
+      });
+
+      function fallbackCopy(text, count) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(`已複製 ${count} 張缺卡清單`); } catch { showToast('無法自動複製'); }
+        document.body.removeChild(ta);
+      }
+
+      // Card detail modal listeners
+      $('closeCardModalBtn').addEventListener('click', () => $('cardModal').classList.remove('open'));
+      $('viewFrontTab').addEventListener('click', () => { detailViewSide = 'front'; const c = getActiveBinder()?.cards.find((x) => x.id === editingCardId); if (c) renderDetailPreview(c); });
+      $('viewBackTab').addEventListener('click', () => { detailViewSide = 'back'; const c = getActiveBinder()?.cards.find((x) => x.id === editingCardId); if (c) renderDetailPreview(c); });
+      $('detailCardBox').addEventListener('click', () => openLightboxForCurrentCard());
+      $('scanFrontBtn').addEventListener('click', () => { pendingScanSide = 'front'; $('cameraInput').value = ''; $('cameraInput').click(); });
+      $('scanBackBtn').addEventListener('click', () => { pendingScanSide = 'back'; $('cameraInput').value = ''; $('cameraInput').click(); });
+      $('cameraInput').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) openCropper(f, pendingScanSide); });
+
+      $('clearSideImgBtn').addEventListener('click', async () => {
+        const c = getActiveBinder()?.cards.find((x) => x.id === editingCardId);
+        if (!c) return;
+        await deleteImageBlob(cardImgKey(c.id, detailViewSide));
+        if (detailViewSide === 'front') c.hasFront = false;
+        else c.hasBack = false;
+        await renderDetailPreview(c);
+        persistAndRender();
+        showToast('已清除該面圖片');
+      });
+
+      $('saveCardBtn').addEventListener('click', () => {
+        const c = getActiveBinder()?.cards.find((x) => x.id === editingCardId);
+        if (!c) return;
+        c.no = $('editCardNo').value.trim() || c.no;
+        c.section = $('editSection').value;
+        c.talent = $('editTalent').value.trim();
+        c.serial = $('editSerial').value.trim();
+        c.status = $('editStatus').value;
+        c.note = $('editNote').value.trim();
+        $('cardModal').classList.remove('open');
+        persistAndRender();
+        showToast('已儲存卡位資料');
+      });
+
+      $('deleteCardBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        await deleteImageBlob(cardImgKey(editingCardId, 'front'));
+        await deleteImageBlob(cardImgKey(editingCardId, 'back'));
+        binder.cards = binder.cards.filter((x) => x.id !== editingCardId);
+        $('cardModal').classList.remove('open');
+        persistAndRender();
+        showToast('已刪除該卡位');
+      });
+
+      // New Binder Modal
+      $('newBinderBtn').addEventListener('click', () => $('newBinderModal').classList.add('open'));
+      $('closeNewBinderBtn').addEventListener('click', () => $('newBinderModal').classList.remove('open'));
+      $('createBinderSubmitBtn').addEventListener('click', () => {
+        const brand = $('nbBrand').value;
+        const title = $('nbTitle').value.trim();
+        if (!title) { showToast('請輸入彈數名稱'); return; }
+        const talent = $('nbDefaultTalent').value.trim();
+        const regCount = Math.max(0, Math.min(300, parseInt($('nbRegCount').value, 10) || 0));
+        const spCount = Math.max(0, Math.min(100, parseInt($('nbSpCount').value, 10) || 0));
+
+        const cards = [];
+        for (let i = 1; i <= regCount; i++) {
+          cards.push({ id: 'c_' + Date.now() + '_r_' + i, no: String(i).padStart(2, '0'), section: 'Regular', talent, serial: '', status: 'missing', note: '', hasFront: false, hasBack: false });
+        }
+        for (let i = 1; i <= spCount; i++) {
+          cards.push({ id: 'c_' + Date.now() + '_sp_' + i, no: 'SP' + String(i).padStart(2, '0'), section: 'Special', talent, serial: '', status: 'missing', note: '', hasFront: false, hasBack: false });
+        }
+        const id = 'b_' + Date.now();
+        appState.binders.push({ id, brand, title, hasCover: false, cards });
+        appState.activeBinderId = id;
+        currentSheetIdx = 0; currentSide = 'front'; viewMode = 'binder';
+        $('nbTitle').value = '';
+        $('newBinderModal').classList.remove('open');
+        persistAndRender();
+        showToast(`已建立「${title}」（共 ${cards.length} 格）`);
+      });
+
+      // Add Cards / Paste Checklist Modal
+      $('addCardsBtn').addEventListener('click', () => $('addCardsModal').classList.add('open'));
+      $('closeAddCardsBtn').addEventListener('click', () => $('addCardsModal').classList.remove('open'));
+      $('runBatchAddBtn').addEventListener('click', () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const prefix = $('batchPrefix').value.trim();
+        const section = $('batchSection').value;
+        const start = parseInt($('batchStart').value, 10) || 1;
+        const end = parseInt($('batchEnd').value, 10) || start;
+        const talent = $('batchTalent').value.trim();
+        if (end < start || end - start > 300) { showToast('範圍無效（單次最多 300 張）'); return; }
+        let added = 0;
+        for (let i = start; i <= end; i++) {
+          binder.cards.push({ id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), no: prefix + String(i).padStart(2, '0'), section, talent, serial: '', status: 'missing', note: '', hasFront: false, hasBack: false });
+          added++;
+        }
+        $('addCardsModal').classList.remove('open');
+        persistAndRender();
+        showToast(`已新增 ${added} 個卡位`);
+      });
+      $('runPasteImportBtn').addEventListener('click', () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const lines = $('pasteChecklist').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (!lines.length) { showToast('請先貼上清單內容'); return; }
+        lines.forEach((line, idx) => {
+          const parts = line.split(/[,\t]+/).map((p) => p.trim());
+          const no = parts[0] || String(idx + 1);
+          const talent = parts[1] || '';
+          const rawSec = (parts[2] || 'Regular').toLowerCase();
+          const section = rawSec.includes('hit') || rawSec.includes('rare') || rawSec.includes('簽') ? 'Hit'
+            : (rawSec.includes('sp') || rawSec.includes('特') ? 'Special' : 'Regular');
+          binder.cards.push({ id: 'imp_' + Date.now() + '_' + idx, no, section, talent, serial: '', status: 'missing', note: '', hasFront: false, hasBack: false });
+        });
+        $('pasteChecklist').value = '';
+        $('addCardsModal').classList.remove('open');
+        persistAndRender();
+        showToast(`已匯入 ${lines.length} 個卡位`);
+      });
+
+      // Cover modal listeners
+      $('closeCoverModalBtn').addEventListener('click', () => $('coverModal').classList.remove('open'));
+      $('doneCoverBtn').addEventListener('click', () => $('coverModal').classList.remove('open'));
+      $('searchGoogleImgBtn').addEventListener('click', () => {
+        const q = $('coverSearchQuery').value.trim();
+        if (!q) { showToast('請輸入搜尋關鍵字'); return; }
+        window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+      });
+      $('searchJpBoxBtn').addEventListener('click', () => {
+        const q = $('coverSearchQuery').value.trim();
+        if (!q) { showToast('請輸入搜尋關鍵字'); return; }
+        window.open('https://www.suruga-ya.jp/search?category=&search_word=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+      });
+      $('uploadCoverBtn').addEventListener('click', () => { $('coverFileInput').value = ''; $('coverFileInput').click(); });
+      $('coverFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const blob = await compressCoverToBlob(file);
+          await setBinderCover(blob);
+          showToast('已更新本機正方形封面');
+        } catch {
+          showToast('此圖片格式無法讀取（如 HEIC），請先截圖存成 JPG/PNG 再上傳');
+        }
+      });
+      $('pasteCoverBtn').addEventListener('click', async () => {
+        if (!navigator.clipboard || !navigator.clipboard.read) {
+          showToast('此瀏覽器不支援直接讀取剪貼簿，請按貼上或從相簿選擇');
+          return;
+        }
+        try {
+          const items = await navigator.clipboard.read();
+          for (const item of items) {
+            const imgType = item.types.find((t) => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await compressCoverToBlob(await item.getType(imgType));
+              await setBinderCover(blob);
+              showToast('已從剪貼簿貼上封面');
+              return;
+            }
+          }
+          showToast('剪貼簿裡沒有圖片，請先拷貝盒面圖片');
+        } catch { showToast('無法存取剪貼簿，請改用貼上網址或相簿選擇'); }
+      });
+      document.addEventListener('paste', async (e) => {
+        if (!$('coverModal').classList.contains('open')) return;
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const f = item.getAsFile();
+            if (f) {
+              e.preventDefault();
+              await setBinderCover(await compressCoverToBlob(f));
+              showToast('已貼上剪貼簿封面');
+              return;
+            }
+          }
+        }
+      });
+      $('applyCoverUrlBtn').addEventListener('click', () => {
+        const url = $('coverUrlInput').value.trim();
+        if (!/^https?:\/\/|^data:image\//i.test(url)) { showToast('請輸入有效的圖片網址（https:// 開頭）'); return; }
+        const testImg = new Image();
+        testImg.onload = async () => { await setBinderCover(url); showToast('已套用網路盒面圖片'); };
+        testImg.onerror = () => showToast('無法載入該網址，請改用長按存圖後從相簿匯入');
+        testImg.src = url;
+      });
+      $('removeCoverBtn').addEventListener('click', async () => {
+        await setBinderCover(null);
+        $('coverUrlInput').value = '';
+        showToast('已移除封面');
+      });
+
+      // Settings & Backup Modal
+      $('settingsBtn').addEventListener('click', async () => {
+        $('pinInput').value = appState.pin || '';
+        $('settingsModal').classList.add('open');
+        const { count, bytes } = await getStorageSummary();
+        const mb = (bytes / 1024 / 1024).toFixed(2);
+        const totalCards = appState.binders.reduce((s, b) => s + b.cards.length, 0);
+        $('storageStatsBox').innerHTML = `
+          <strong>本機 Blob 資料庫狀態</strong><br />
+          卡冊總數：${appState.binders.length} 本｜卡位總數：${totalCards} 格<br />
+          已存壓縮圖片：${count} 張｜本機估算佔用：<strong>${mb} MB</strong>
+        `;
+      });
+      $('closeSettingsBtn').addEventListener('click', () => $('settingsModal').classList.remove('open'));
+
+      $('exportSingleBinderBtn').addEventListener('click', async () => {
+        const b = getActiveBinder();
+        if (!b) return;
+        await exportSingleBinder(b);
+      });
+      $('importSingleBinderBtn').addEventListener('click', () => { $('singleBinderFileInput').value = ''; $('singleBinderFileInput').click(); });
+      $('singleBinderFileInput').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) importSingleBinderFile(f);
+      });
+
+      $('exportBackupBtn').addEventListener('click', async () => {
+        const { count } = await getStorageSummary();
+        if (count > 400) {
+          showToast('圖片超過 400 張，建議改用上方「匯出目前這本卡冊」避免瀏覽器記憶體不足');
+        }
+        const images = {};
+        for (const b of appState.binders) {
+          if (b.hasCover) {
+            const raw = await getImageRaw(coverImgKey(b.id));
+            if (raw) images[coverImgKey(b.id)] = await blobToDataUrl(raw);
+          }
+          for (const c of b.cards) {
+            if (c.hasFront) {
+              const raw = await getImageRaw(cardImgKey(c.id, 'front'));
+              if (raw) images[cardImgKey(c.id, 'front')] = await blobToDataUrl(raw);
+            }
+            if (c.hasBack) {
+              const raw = await getImageRaw(cardImgKey(c.id, 'back'));
+              if (raw) images[cardImgKey(c.id, 'back')] = await blobToDataUrl(raw);
+            }
+          }
+        }
+        const blob = new Blob([JSON.stringify({ format: 'pcb-full-v2', meta: appState, images })], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `private-card-binder-full-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('已匯出全部卡冊備份');
+      });
+
+      $('importBackupBtn').addEventListener('click', () => { $('backupFileInput').value = ''; $('backupFileInput').click(); });
+      $('backupFileInput').addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          if (parsed.format === 'pcb-full-v2' && parsed.meta) {
+            appState = parsed.meta;
+            const imgs = parsed.images || {};
+            for (const key of Object.keys(imgs)) {
+              await putImageBlob(key, await dataUrlToBlob(imgs[key]));
+            }
+            await saveMetaToDB(appState);
+            currentSheetIdx = 0; currentSide = 'front';
+            $('settingsModal').classList.remove('open');
+            renderAll();
+            showToast('完整備份還原完成');
+          } else {
+            showToast('備份檔格式不符，若為單本備份請用「匯入單本卡冊」');
+          }
+        } catch { showToast('備份檔解析失敗'); }
+      });
+
+      $('savePinBtn').addEventListener('click', () => {
+        const val = $('pinInput').value.trim();
+        if (val && !/^\d{4}$/.test(val)) { showToast('PIN 碼必須為 4 位數字'); return; }
+        appState.pin = val;
+        persistAndRender();
+        showToast(val ? '已設定 4 位數 PIN 鎖' : '已關閉 PIN 鎖');
+      });
+
+      $('lockNowBtn').addEventListener('click', () => {
+        if (!appState.pin) { showToast('請先設定 4 位數 PIN 碼'); return; }
+        $('settingsModal').classList.remove('open');
+        pinEntry = ''; updatePinDots();
+        $('pinMsg').textContent = '請輸入 4 位數 PIN 碼解鎖';
+        $('pinScreen').classList.add('open');
+      });
+
+      $('deleteBinderBtn').addEventListener('click', async () => {
+        if (appState.binders.length <= 1) { showToast('至少需保留一本卡冊'); return; }
+        const cur = getActiveBinder();
+        await deleteImageBlob(coverImgKey(cur.id));
+        for (const c of cur.cards) {
+          await deleteImageBlob(cardImgKey(c.id, 'front'));
+          await deleteImageBlob(cardImgKey(c.id, 'back'));
+        }
+        appState.binders = appState.binders.filter((b) => b.id !== cur.id);
+        appState.activeBinderId = appState.binders[0].id;
+        currentSheetIdx = 0; currentSide = 'front';
+        $('settingsModal').classList.remove('open');
+        persistAndRender();
+        showToast(`已刪除「${cur.title}」並釋放圖片空間`);
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+      });
+
+      // ============================================================
+      // 10. Continuous Bulk Scan Mode (Front -> Back -> Auto-Next)
+      // ============================================================
+      let bulkIdx = 0;
+      let bulkSide = 'front';
+      let bulkScannedCount = 0;
+      let liveStream = null;
+
+      function stopLiveCamera() {
+        if (liveStream) {
+          liveStream.getTracks().forEach((t) => t.stop());
+          liveStream = null;
+        }
+        $('bulkVideo').srcObject = null;
+        $('bulkViewfinder').classList.add('hidden');
+        $('toggleLiveCamBtn').textContent = '開啟即時取景相機';
+        $('toggleLiveCamBtn').classList.remove('active');
+      }
+
+      async function startLiveCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('此環境不支援即時取景，請直接點大紅鈕呼叫系統相機');
+          return;
+        }
+        try {
+          liveStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1780 } },
+            audio: false
+          });
+          $('bulkVideo').srcObject = liveStream;
+          $('bulkViewfinder').classList.remove('hidden');
+          $('toggleLiveCamBtn').textContent = '關閉即時取景';
+          $('toggleLiveCamBtn').classList.add('active');
+          showToast('即時取景已開啟：對準黃框點大紅鈕即可一鍵連拍');
+        } catch {
+          showToast('無法開啟即時相機（可能未授權），可直接點大紅鈕使用系統相機');
+        }
+      }
+
+      function findNextScanIndex(binder, fromIdx, mode, skipDone) {
+        for (let i = fromIdx; i < binder.cards.length; i++) {
+          const c = binder.cards[i];
+          if (c.status === 'skip') continue;
+          if (!skipDone) return i;
+          if (mode === 'both' && !(c.hasFront && c.hasBack)) return i;
+          if (mode === 'front' && !c.hasFront) return i;
+          if (mode === 'back' && !c.hasBack) return i;
+        }
+        return binder.cards.length; // beyond end -> will auto-create or finish
+      }
+
+      function ensureCardAtIndex(binder, idx) {
+        while (binder.cards.length <= idx) {
+          const n = binder.cards.length + 1;
+          binder.cards.push({
+            id: 'c_' + Date.now() + '_' + n + '_' + Math.random().toString(36).slice(2, 5),
+            no: String(n).padStart(2, '0'),
+            section: 'Regular', talent: '', serial: '',
+            status: 'missing', note: '', hasFront: false, hasBack: false
+          });
+        }
+        return binder.cards[idx];
+      }
+
+      async function renderBulkScanUI() {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const card = ensureCardAtIndex(binder, bulkIdx);
+        const mode = $('bulkModeSelect').value;
+
+        $('bulkSlotTitle').textContent = `#${card.no}`;
+        $('bulkSlotSub').textContent = `${card.section}${card.talent ? '｜' + card.talent : ''}｜第 ${bulkIdx + 1} / ${binder.cards.length} 格`;
+        $('bulkSessionCount').textContent = `本次已掃：${bulkScannedCount} 面`;
+
+        if (bulkSide === 'front') {
+          $('bulkStepBadge').textContent = mode === 'both' ? '步驟 1/2：拍正面' : '拍正面';
+          $('bulkStepBadge').className = 'side-badge side-front';
+          $('bulkShutterBtn').textContent = liveStream ? `快門：拍正面（#${card.no}）` : `拍正面（#${card.no}）`;
+        } else {
+          $('bulkStepBadge').textContent = mode === 'both' ? '步驟 2/2：拍背面' : '拍背面';
+          $('bulkStepBadge').className = 'side-badge side-back';
+          $('bulkShutterBtn').textContent = liveStream ? `快門：拍背面（#${card.no}）` : `拍背面（#${card.no}）`;
+        }
+
+        $('bulkThumbFrontBox').classList.toggle('active-step', bulkSide === 'front');
+        $('bulkThumbBackBox').classList.toggle('active-step', bulkSide === 'back');
+        $('bulkFrontStatus').textContent = card.hasFront ? '已拍攝' : '待拍攝';
+        $('bulkBackStatus').textContent = card.hasBack ? '已拍攝' : '待拍攝';
+
+        const fUrl = card.hasFront ? await getImageDisplayUrl(cardImgKey(card.id, 'front')) : '';
+        const bUrl = card.hasBack ? await getImageDisplayUrl(cardImgKey(card.id, 'back')) : '';
+        $('bulkThumbFront').src = fUrl || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="50"><rect width="36" height="50" fill="#0f172a"/></svg>');
+        $('bulkThumbBack').src = bUrl || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="50"><rect width="36" height="50" fill="#0f172a"/></svg>');
+
+        $('bulkPrevBtn').disabled = bulkIdx <= 0;
+      }
+
+      async function saveBulkBlobAndAdvance(blob) {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const card = ensureCardAtIndex(binder, bulkIdx);
+        const mode = $('bulkModeSelect').value;
+        const skipDone = $('bulkAutoSkipDone').checked;
+
+        await putImageBlob(cardImgKey(card.id, bulkSide), blob);
+        if (bulkSide === 'front') card.hasFront = true;
+        else card.hasBack = true;
+        if (card.status === 'missing') card.status = 'owned';
+        bulkScannedCount++;
+        await saveMetaToDB(appState);
+
+        if (mode === 'both' && bulkSide === 'front') {
+          bulkSide = 'back';
+          showToast(`#${card.no} 正面完成 → 請翻面拍背面`);
+        } else {
+          const prevNo = card.no;
+          const nextIdx = findNextScanIndex(binder, bulkIdx + 1, mode, skipDone);
+          bulkIdx = nextIdx;
+          bulkSide = mode === 'back' ? 'back' : 'front';
+          const nextCard = ensureCardAtIndex(binder, bulkIdx);
+          showToast(`#${prevNo} 完成 → 自動跳至 #${nextCard.no}`);
+        }
+        await renderBulkScanUI();
+      }
+
+      function captureLiveVideoFrameBlob() {
+        const video = $('bulkVideo');
+        const vw = video.videoWidth || 640;
+        const vh = video.videoHeight || 880;
+        // Crop central 84% (matching the 8% inset yellow guide box) at 63:88 aspect
+        const targetRatio = 63 / 88;
+        let cropW = vw * 0.84;
+        let cropH = cropW / targetRatio;
+        if (cropH > vh * 0.84) {
+          cropH = vh * 0.84;
+          cropW = cropH * targetRatio;
+        }
+        const sx = (vw - cropW) / 2;
+        const sy = (vh - cropH) / 2;
+        const out = document.createElement('canvas');
+        out.width = 540;
+        out.height = 754;
+        out.getContext('2d').drawImage(video, sx, sy, cropW, cropH, 0, 0, 540, 754);
+        return canvasToCompactBlob(out, 0.78);
+      }
+
+      $('bulkScanBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        bulkScannedCount = 0;
+        const mode = $('bulkModeSelect').value;
+        const startFrom = currentSheetIdx * (appState.gridMode === 9 ? 9 : 4);
+        bulkIdx = findNextScanIndex(binder, startFrom, mode, $('bulkAutoSkipDone').checked);
+        const card = ensureCardAtIndex(binder, bulkIdx);
+        bulkSide = mode === 'back' ? 'back' : (mode === 'both' && card.hasFront && !card.hasBack ? 'back' : 'front');
+        $('bulkScanModal').classList.add('open');
+        await renderBulkScanUI();
+      });
+
+      $('closeBulkScanBtn').addEventListener('click', () => {
+        stopLiveCamera();
+        $('bulkScanModal').classList.remove('open');
+        renderAll();
+      });
+
+      $('toggleLiveCamBtn').addEventListener('click', () => {
+        if (liveStream) stopLiveCamera();
+        else startLiveCamera();
+        renderBulkScanUI();
+      });
+
+      $('bulkModeSelect').addEventListener('change', () => {
+        const mode = $('bulkModeSelect').value;
+        bulkSide = mode === 'back' ? 'back' : 'front';
+        renderBulkScanUI();
+      });
+
+      $('bulkThumbFrontBox').addEventListener('click', () => { bulkSide = 'front'; renderBulkScanUI(); });
+      $('bulkThumbBackBox').addEventListener('click', () => { bulkSide = 'back'; renderBulkScanUI(); });
+
+      $('bulkShutterBtn').addEventListener('click', async () => {
+        if (liveStream) {
+          const blob = await captureLiveVideoFrameBlob();
+          await saveBulkBlobAndAdvance(blob);
+        } else {
+          $('bulkCamInput').value = '';
+          $('bulkCamInput').click();
+        }
+      });
+
+      $('bulkCamInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const blob = await compressFileToCardBlob(file, 540, 754);
+          await saveBulkBlobAndAdvance(blob);
+        } catch {
+          showToast('讀取照片失敗，請重拍');
+        }
+      });
+
+      $('bulkMissingSkipBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const card = ensureCardAtIndex(binder, bulkIdx);
+        card.status = 'missing';
+        await saveMetaToDB(appState);
+        const mode = $('bulkModeSelect').value;
+        bulkIdx = findNextScanIndex(binder, bulkIdx + 1, mode, $('bulkAutoSkipDone').checked);
+        bulkSide = mode === 'back' ? 'back' : 'front';
+        showToast(`#${card.no} 標記缺卡 → 跳至 #${ensureCardAtIndex(binder, bulkIdx).no}`);
+        await renderBulkScanUI();
+      });
+
+      $('bulkNextBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const mode = $('bulkModeSelect').value;
+        bulkIdx = bulkIdx + 1;
+        bulkSide = mode === 'back' ? 'back' : 'front';
+        await renderBulkScanUI();
+      });
+
+      $('bulkPrevBtn').addEventListener('click', async () => {
+        if (bulkIdx <= 0) return;
+        const mode = $('bulkModeSelect').value;
+        bulkIdx = bulkIdx - 1;
+        bulkSide = mode === 'back' ? 'back' : 'front';
+        await renderBulkScanUI();
+      });
+
+      // Stop camera if backdrop closes bulkScanModal
+      $('bulkScanModal').addEventListener('click', (e) => {
+        if (e.target === $('bulkScanModal')) {
+          stopLiveCamera();
+          renderAll();
+        }
+      });
+
+      // --- Init ---
+      async function init() {
+        buildPinPad();
+        drawSlicer();
+        const saved = await loadMetaFromDB();
+        appState = (saved && Array.isArray(saved.binders) && saved.binders.length)
+          ? saved
+          : await seedDefaultState();
+        if (appState.pin) $('pinScreen').classList.add('open');
+        renderAll();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
