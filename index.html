@@ -740,7 +740,11 @@
         <button id="scanFrontBtn" class="btn-primary">掃描 / 上傳正面</button>
         <button id="scanBackBtn" class="btn-secondary">掃描 / 上傳背面</button>
       </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button id="insertGapBtn" class="btn-secondary" style="height:30px;font-size:12px;border-color:rgba(245,158,11,0.5);color:#fcd34d;" title="此格留空為缺卡，後面所有正反面自動往後推 1 格">插入缺卡空位（後推 1 格）</button>
+          <button id="pullBackBtn" class="btn-secondary" style="height:30px;font-size:12px;" title="僅在此格為空時，將後面所有正反面往前拉 1 格補位">往前補位（前拉 1 格）</button>
+        </div>
         <button id="clearSideImgBtn" class="btn-danger" style="height:30px;font-size:12px;">清除目前這面圖片</button>
       </div>
       <input id="cameraInput" type="file" accept="image/*" style="display:none;" />
@@ -832,6 +836,7 @@
         <div class="form-group">
           <label class="form-label" for="pairModeSelect">圖片配對順序</label>
           <select id="pairModeSelect" class="form-select">
+            <option value="splitHalf">前半全正面、後半全背面（自動對半配對，適用 Google 相簿整組匯入）</option>
             <option value="duplex">雙面交替（1正、2背、3正、4背… 適用雙面掃描器）</option>
             <option value="front">全部依序填入「正面」</option>
             <option value="back">全部依序填入「背面」</option>
@@ -840,17 +845,27 @@
         <div class="form-group">
           <label class="form-label" for="pairStartSelect">開始填入位置</label>
           <select id="pairStartSelect" class="form-select">
+            <option value="firstSlot">從第 1 格開始（對齊卡號，適合整組匯入）</option>
             <option value="firstMissing">從第一個「缺卡」空位開始（不夠會自動補新格）</option>
             <option value="currentSheet">從目前顯示的這一頁第 1 格開始覆蓋</option>
           </select>
         </div>
-        <button id="pickBatchFilesBtn" class="btn-primary" style="width:100%;">從「檔案 / USB 手指」多選整批圖片</button>
+        <div class="form-group">
+          <label class="form-label" for="pairSkipInput">跳過缺卡編號（選填，逗號或空白分隔，支援範圍）</label>
+          <input id="pairSkipInput" class="form-input" placeholder="例：14, 37, 50-52, SP03" />
+          <div id="pairSkipPreview" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:15px;"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:10px;cursor:pointer;">
+          <input id="pairSortByName" type="checkbox" checked />
+          依檔名數字排序（從「檔案 / USB」匯入建議勾選；從相簿手動順序點選可取消）
+        </label>
+        <button id="pickBatchFilesBtn" class="btn-primary" style="width:100%;">多選整批圖片（相簿 / 檔案 / USB 手指）</button>
         <input id="batchFilesInput" type="file" accept="image/*" multiple style="display:none;" />
         <div id="batchProgressBox" class="hidden" style="margin-top:10px;">
           <div id="batchProgressText" style="font-size:12px;color:#fcd34d;margin-bottom:4px;">準備中...</div>
           <div class="progress-track" style="margin:0;"><div id="batchProgressFill" class="progress-fill" style="width:0%"></div></div>
         </div>
-        <div class="help-note">配合 Brother ADS-1700W / Epson ES-580W 雙面掃描器存進 USB 手指後，插上手機直接全選該彈所有掃描圖（例如 144 張），系統會依檔名自動壓縮並配對成 72 張雙面卡。</div>
+        <div class="help-note">Google 相簿整組匯入：若順序為「1-72＋SP 正面，再接 1-72＋SP 背面」，選「前半全正面、後半全背面」並填好缺卡編號，系統會自動對半配對並跳過缺卡位。若漏填某張缺卡，點進該卡位按「插入缺卡空位」即可把後面正反面整齊往後推 1 格。</div>
       </div>
 
       <!-- Tab 2: 3x3 Sheet Auto-Slicer -->
@@ -2283,9 +2298,73 @@
         $('panelSheetSlice').classList.toggle('hidden', isPair);
       }
 
+      function normalizeCardToken(raw) {
+        const cleaned = String(raw || '').trim().replace(/^#/, '').toUpperCase();
+        if (!cleaned) return '';
+        const m = cleaned.match(/^([A-Z]*)0*(\d+)$/);
+        if (m) return m[1] + String(parseInt(m[2], 10));
+        return cleaned;
+      }
+
+      function parseSkipTokens(rawText) {
+        const set = new Set();
+        const rawList = String(rawText || '').split(/[,，、;\s]+/).map((t) => t.trim()).filter(Boolean);
+        for (const token of rawList) {
+          const rangeMatch = token.match(/^#?([A-Za-z]*)(\d+)\s*[-~～]\s*#?([A-Za-z]*)(\d+)$/);
+          if (rangeMatch) {
+            const p1 = rangeMatch[1].toUpperCase();
+            const p2 = rangeMatch[3].toUpperCase() || p1;
+            const n1 = parseInt(rangeMatch[2], 10);
+            const n2 = parseInt(rangeMatch[4], 10);
+            if (p1 === p2 && n2 >= n1 && (n2 - n1) <= 300) {
+              for (let k = n1; k <= n2; k++) set.add(p1 + String(k));
+              continue;
+            }
+          }
+          const norm = normalizeCardToken(token);
+          if (norm) set.add(norm);
+        }
+        return set;
+      }
+
+      function updateSkipPreview() {
+        const previewEl = $('pairSkipPreview');
+        if (!previewEl) return;
+        const raw = $('pairSkipInput').value.trim();
+        if (!raw) {
+          previewEl.style.color = 'var(--muted)';
+          previewEl.textContent = '留空則不跳過任何卡位，依序填入。';
+          return;
+        }
+        const binder = getActiveBinder();
+        const skipSet = parseSkipTokens(raw);
+        if (!binder || !skipSet.size) {
+          previewEl.textContent = '';
+          return;
+        }
+        const matched = [];
+        const matchedTokens = new Set();
+        for (const c of binder.cards) {
+          const tok = normalizeCardToken(c.no);
+          if (skipSet.has(tok)) {
+            matched.push('#' + c.no);
+            matchedTokens.add(tok);
+          }
+        }
+        const unmatched = Array.from(skipSet).filter((t) => !matchedTokens.has(t));
+        const parts = [];
+        if (matched.length) parts.push(`將跳過 ${matched.length} 格：${matched.slice(0, 12).join('、')}${matched.length > 12 ? '…' : ''}`);
+        if (unmatched.length) parts.push(`找不到卡號：${unmatched.slice(0, 6).join('、')}`);
+        previewEl.style.color = unmatched.length ? '#fcd34d' : '#6ee7b7';
+        previewEl.textContent = parts.join(' ｜ ');
+      }
+
+      $('pairSkipInput').addEventListener('input', updateSkipPreview);
+
       $('batchImportBtn').addEventListener('click', () => {
         setBatchTab('pair');
         $('batchProgressBox').classList.add('hidden');
+        updateSkipPreview();
         $('batchImportModal').classList.add('open');
       });
       $('closeBatchImportBtn').addEventListener('click', () => $('batchImportModal').classList.remove('open'));
@@ -2298,58 +2377,112 @@
       });
 
       $('batchFilesInput').addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        let files = Array.from(e.target.files || []);
         if (!files.length) return;
+        if ($('pairSortByName').checked) {
+          files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        }
         const binder = getActiveBinder();
         if (!binder) return;
 
-        const mode = $('pairModeSelect').value; // duplex | front | back
+        const mode = $('pairModeSelect').value; // splitHalf | duplex | front | back
         const startOpt = $('pairStartSelect').value;
         const perSheet = appState.gridMode === 9 ? 9 : 4;
+        const skipSet = parseSkipTokens($('pairSkipInput').value);
+
+        if (mode === 'splitHalf' && files.length < 2) {
+          showToast('前半正面、後半背面模式至少需要選取 2 張圖片');
+          return;
+        }
 
         let startIdx = 0;
-        if (startOpt === 'currentSheet') {
+        if (startOpt === 'firstSlot') {
+          startIdx = 0;
+        } else if (startOpt === 'currentSheet') {
           startIdx = currentSheetIdx * perSheet;
         } else {
           const firstMiss = binder.cards.findIndex((c) => c.status === 'missing');
           startIdx = firstMiss >= 0 ? firstMiss : binder.cards.length;
         }
 
-        const neededCards = mode === 'duplex' ? Math.ceil(files.length / 2) : files.length;
-        while (binder.cards.length < startIdx + neededCards) {
-          const n = binder.cards.length + 1;
-          binder.cards.push({
-            id: 'c_' + Date.now() + '_' + n + '_' + Math.random().toString(36).slice(2, 5),
-            no: String(n).padStart(2, '0'),
-            section: 'Regular', talent: '', serial: '',
-            status: 'missing', note: '', hasFront: false, hasBack: false
-          });
+        const isOddSplitHalf = (mode === 'splitHalf' && files.length % 2 !== 0);
+        const usableFilesCount = mode === 'splitHalf' ? Math.floor(files.length / 2) * 2 : files.length;
+        const neededCards = (mode === 'duplex' || mode === 'splitHalf')
+          ? Math.ceil(usableFilesCount / 2)
+          : usableFilesCount;
+
+        // Build target card slots while skipping missing card numbers
+        const targetSlots = [];
+        let cursor = startIdx;
+        let skippedCount = 0;
+        while (targetSlots.length < neededCards) {
+          if (cursor >= binder.cards.length) {
+            const n = binder.cards.length + 1;
+            binder.cards.push({
+              id: 'c_' + Date.now() + '_' + n + '_' + Math.random().toString(36).slice(2, 5),
+              no: String(n).padStart(2, '0'),
+              section: 'Regular', talent: '', serial: '',
+              status: 'missing', note: '', hasFront: false, hasBack: false
+            });
+          }
+          const card = binder.cards[cursor];
+          if (skipSet.size && skipSet.has(normalizeCardToken(card.no))) {
+            skippedCount++;
+            cursor++;
+            continue;
+          }
+          targetSlots.push(card);
+          cursor++;
+        }
+
+        // Build assignment list: { file, card, side }
+        const tasks = [];
+        if (mode === 'splitHalf') {
+          const half = Math.floor(files.length / 2);
+          for (let k = 0; k < half; k++) {
+            tasks.push({ file: files[k], card: targetSlots[k], side: 'front' });
+          }
+          for (let k = 0; k < half; k++) {
+            tasks.push({ file: files[half + k], card: targetSlots[k], side: 'back' });
+          }
+        } else if (mode === 'duplex') {
+          for (let i = 0; i < files.length; i++) {
+            tasks.push({
+              file: files[i],
+              card: targetSlots[Math.floor(i / 2)],
+              side: i % 2 === 0 ? 'front' : 'back'
+            });
+          }
+        } else {
+          for (let i = 0; i < files.length; i++) {
+            tasks.push({ file: files[i], card: targetSlots[i], side: mode });
+          }
         }
 
         $('batchProgressBox').classList.remove('hidden');
         let done = 0;
-        for (let i = 0; i < files.length; i++) {
-          const cardIdx = mode === 'duplex' ? startIdx + Math.floor(i / 2) : startIdx + i;
-          const side = mode === 'duplex' ? (i % 2 === 0 ? 'front' : 'back') : mode;
-          const card = binder.cards[cardIdx];
+        for (let i = 0; i < tasks.length; i++) {
+          const { file, card, side } = tasks[i];
           try {
-            const blob = await compressFileToCardBlob(files[i]);
+            const blob = await compressFileToCardBlob(file);
             await putImageBlob(cardImgKey(card.id, side), blob);
             if (side === 'front') card.hasFront = true;
             else card.hasBack = true;
             if (card.status === 'missing') card.status = 'owned';
           } catch {}
           done++;
-          const pct = Math.round((done / files.length) * 100);
+          const pct = Math.round((done / tasks.length) * 100);
           $('batchProgressFill').style.width = `${pct}%`;
-          $('batchProgressText').textContent = `正在壓縮並寫入本機：${done} / ${files.length}（${pct}%）`;
+          $('batchProgressText').textContent = `正在壓縮並寫入本機：${done} / ${tasks.length}（${pct}%）`;
           if (done % 6 === 0) await new Promise((r) => setTimeout(r, 0));
         }
 
         await saveMetaToDB(appState);
         $('batchImportModal').classList.remove('open');
         renderAll();
-        showToast(`批次匯入完成：共處理 ${done} 張圖片（${neededCards} 張卡）`);
+        const skipMsg = skippedCount ? `，跳過 ${skippedCount} 個缺卡位` : '';
+        const oddMsg = isOddSplitHalf ? '（選了奇數張，最後 1 張略過）' : '';
+        showToast(`批次匯入完成：共寫入 ${done} 張圖（${neededCards} 張卡${skipMsg}）${oddMsg}`);
       });
 
       // --- 3x3 Sheet 4-Corner Perspective Slicer ---
@@ -2994,6 +3127,101 @@
         await renderDetailPreview(c);
         persistAndRender();
         showToast('已清除該面圖片');
+      });
+
+      $('insertGapBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const idx = binder.cards.findIndex((x) => x.id === editingCardId);
+        if (idx < 0) return;
+        const btn = $('insertGapBtn');
+        btn.disabled = true;
+        try {
+          const last = binder.cards[binder.cards.length - 1];
+          if (last && (last.hasFront || last.hasBack)) {
+            const n = binder.cards.length + 1;
+            binder.cards.push({
+              id: 'c_' + Date.now() + '_' + n + '_' + Math.random().toString(36).slice(2, 5),
+              no: String(n).padStart(2, '0'),
+              section: last.section || 'Regular',
+              talent: last.talent || '',
+              serial: '',
+              status: 'missing',
+              note: '',
+              hasFront: false,
+              hasBack: false
+            });
+          }
+          for (let i = binder.cards.length - 1; i > idx; i--) {
+            const prev = binder.cards[i - 1];
+            const curr = binder.cards[i];
+            for (const side of ['front', 'back']) {
+              const blob = await getImageRaw(cardImgKey(prev.id, side));
+              if (blob) await putImageBlob(cardImgKey(curr.id, side), blob);
+              else await deleteImageBlob(cardImgKey(curr.id, side));
+            }
+            curr.hasFront = !!prev.hasFront;
+            curr.hasBack = !!prev.hasBack;
+            curr.status = prev.status;
+          }
+          const target = binder.cards[idx];
+          await deleteImageBlob(cardImgKey(target.id, 'front'));
+          await deleteImageBlob(cardImgKey(target.id, 'back'));
+          target.hasFront = false;
+          target.hasBack = false;
+          target.status = 'missing';
+          $('editStatus').value = 'missing';
+          await renderDetailPreview(target);
+          await saveMetaToDB(appState);
+          renderAll();
+          showToast(`已於 #${target.no} 插入缺卡空位，後面 ${binder.cards.length - 1 - idx} 格正反面已往後推 1 格`);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      $('pullBackBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const idx = binder.cards.findIndex((x) => x.id === editingCardId);
+        if (idx < 0 || idx >= binder.cards.length - 1) {
+          showToast('這已經是最後一格，後面沒有卡片可往前拉');
+          return;
+        }
+        const target = binder.cards[idx];
+        if (target.hasFront || target.hasBack) {
+          showToast('此格目前有圖片，請先清除正反面圖片再往前補位');
+          return;
+        }
+        const btn = $('pullBackBtn');
+        btn.disabled = true;
+        try {
+          for (let i = idx; i < binder.cards.length - 1; i++) {
+            const curr = binder.cards[i];
+            const next = binder.cards[i + 1];
+            for (const side of ['front', 'back']) {
+              const blob = await getImageRaw(cardImgKey(next.id, side));
+              if (blob) await putImageBlob(cardImgKey(curr.id, side), blob);
+              else await deleteImageBlob(cardImgKey(curr.id, side));
+            }
+            curr.hasFront = !!next.hasFront;
+            curr.hasBack = !!next.hasBack;
+            curr.status = next.status;
+          }
+          const last = binder.cards[binder.cards.length - 1];
+          await deleteImageBlob(cardImgKey(last.id, 'front'));
+          await deleteImageBlob(cardImgKey(last.id, 'back'));
+          last.hasFront = false;
+          last.hasBack = false;
+          last.status = 'missing';
+          $('editStatus').value = target.status;
+          await renderDetailPreview(target);
+          await saveMetaToDB(appState);
+          renderAll();
+          showToast(`已將 #${target.no} 後面的正反面全部往前補位 1 格`);
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       $('saveCardBtn').addEventListener('click', () => {
