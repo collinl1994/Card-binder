@@ -802,6 +802,7 @@
       <div class="crop-wrap">
         <canvas id="cropCanvas" class="crop-canvas" width="400" height="400"></canvas>
       </div>
+      <div id="cropAutoStatus" style="font-size:12px;color:#6ee7b7;text-align:center;margin-bottom:8px;"></div>
       <div class="crop-controls">
         <div style="display:flex;gap:8px;justify-content:space-between;">
           <button id="cropRotateBtn" class="btn-secondary" style="flex:1;">旋轉 90°</button>
@@ -1858,7 +1859,162 @@
       const cropCanvas = $('cropCanvas');
       const cropCtx = cropCanvas.getContext('2d');
 
-      function rebuildCropWorkingImage() {
+      // Fast pure-JS automatic card boundary detector (Sobel barrier + border flood-fill + largest component)
+      function detectCardCorners(workCanvas, dispW, dispH) {
+        try {
+          const maxSide = 220;
+          const s = Math.min(maxSide / workCanvas.width, maxSide / workCanvas.height, 1);
+          const w = Math.max(40, Math.round(workCanvas.width * s));
+          const h = Math.max(40, Math.round(workCanvas.height * s));
+          const small = document.createElement('canvas');
+          small.width = w; small.height = h;
+          const sctx = small.getContext('2d');
+          sctx.drawImage(workCanvas, 0, 0, w, h);
+          const data = sctx.getImageData(0, 0, w, h).data;
+
+          // 1. Grayscale & Sobel edge magnitude
+          const gray = new Float32Array(w * h);
+          for (let i = 0; i < w * h; i++) {
+            const p = i * 4;
+            gray[i] = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+          }
+          const edge = new Uint8Array(w * h);
+          const mag = new Float32Array(w * h);
+          let magSum = 0;
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = y * w + x;
+              const gx = -gray[i - w - 1] + gray[i - w + 1] - 2 * gray[i - 1] + 2 * gray[i + 1] - gray[i + w - 1] + gray[i + w + 1];
+              const gy = -gray[i - w - 1] - 2 * gray[i - w] - gray[i - w + 1] + gray[i + w - 1] + 2 * gray[i + w] + gray[i + w + 1];
+              const m = Math.hypot(gx, gy);
+              mag[i] = m;
+              magSum += m;
+            }
+          }
+          const edgeThresh = Math.max(55, (magSum / (w * h)) * 1.9);
+          for (let i = 0; i < w * h; i++) {
+            if (mag[i] >= edgeThresh) edge[i] = 1;
+          }
+          // Dilate edges by 1px to seal tiny gaps at card perimeter
+          const edgeDil = new Uint8Array(w * h);
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = y * w + x;
+              if (edge[i] || edge[i - 1] || edge[i + 1] || edge[i - w] || edge[i + w]) edgeDil[i] = 1;
+            }
+          }
+
+          // 2. Estimate border background color (mean of outer 2px ring)
+          let br = 0, bg = 0, bb = 0, bc = 0;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              if (x < 2 || x >= w - 2 || y < 2 || y >= h - 2) {
+                const p = (y * w + x) * 4;
+                br += data[p]; bg += data[p + 1]; bb += data[p + 2]; bc++;
+              }
+            }
+          }
+          br /= bc; bg /= bc; bb /= bc;
+
+          // 3. BFS flood-fill background inward from all 4 borders
+          const visited = new Uint8Array(w * h); // 1 = background
+          const queue = new Int32Array(w * h);
+          let qh = 0, qt = 0;
+          const tryPush = (idx) => {
+            if (visited[idx]) return;
+            visited[idx] = 1;
+            queue[qt++] = idx;
+          };
+          for (let x = 0; x < w; x++) { tryPush(x); tryPush((h - 1) * w + x); }
+          for (let y = 1; y < h - 1; y++) { tryPush(y * w); tryPush(y * w + (w - 1)); }
+
+          const dirs = [-1, 1, -w, w];
+          while (qh < qt) {
+            const cur = queue[qh++];
+            const cx = cur % w, cy = (cur - cx) / w;
+            const cp = cur * 4;
+            const cr = data[cp], cg = data[cp + 1], cb = data[cp + 2];
+            for (let d = 0; d < 4; d++) {
+              const nx = cx + (d === 0 ? -1 : d === 1 ? 1 : 0);
+              const ny = cy + (d === 2 ? -1 : d === 3 ? 1 : 0);
+              if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+              const ni = ny * w + nx;
+              if (visited[ni] || edgeDil[ni]) continue;
+              const np = ni * 4;
+              const localDiff = Math.abs(data[np] - cr) + Math.abs(data[np + 1] - cg) + Math.abs(data[np + 2] - cb);
+              const globalDiff = Math.abs(data[np] - br) + Math.abs(data[np + 1] - bg) + Math.abs(data[np + 2] - bb);
+              if (localDiff < 28 && globalDiff < 115) {
+                visited[ni] = 1;
+                queue[qt++] = ni;
+              }
+            }
+          }
+
+          // 4. Find largest connected foreground component (the card)
+          const comp = new Int32Array(w * h);
+          let bestId = 0, bestCount = 0, curId = 0;
+          for (let i = 0; i < w * h; i++) {
+            if (visited[i] || comp[i]) continue;
+            curId++;
+            let count = 0, q2h = 0, q2t = 0;
+            comp[i] = curId;
+            queue[q2t++] = i;
+            while (q2h < q2t) {
+              const c = queue[q2h++];
+              count++;
+              const cx = c % w, cy = (c - cx) / w;
+              if (cx > 0 && !visited[c - 1] && !comp[c - 1]) { comp[c - 1] = curId; queue[q2t++] = c - 1; }
+              if (cx < w - 1 && !visited[c + 1] && !comp[c + 1]) { comp[c + 1] = curId; queue[q2t++] = c + 1; }
+              if (cy > 0 && !visited[c - w] && !comp[c - w]) { comp[c - w] = curId; queue[q2t++] = c - w; }
+              if (cy < h - 1 && !visited[c + w] && !comp[c + w]) { comp[c + w] = curId; queue[q2t++] = c + w; }
+            }
+            if (count > bestCount) { bestCount = count; bestId = curId; }
+          }
+
+          const areaRatio = bestCount / (w * h);
+          if (bestId === 0 || areaRatio < 0.14 || areaRatio > 0.94) return null;
+
+          // 5. Extract 4 extreme corners of the card component
+          let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
+          let tl = null, brPt = null, bl = null, tr = null;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              if (comp[y * w + x] !== bestId) continue;
+              const sum = x + y;
+              const diff = x - y;
+              if (sum < minSum) { minSum = sum; tl = { x, y }; }
+              if (sum > maxSum) { maxSum = sum; brPt = { x, y }; }
+              if (diff > maxDiff) { maxDiff = diff; tr = { x, y }; }
+              if (diff < minDiff) { minDiff = diff; bl = { x, y }; }
+            }
+          }
+          if (!tl || !tr || !brPt || !bl) return null;
+
+          // Sanity check quad width/height & convexity
+          const topW = Math.hypot(tr.x - tl.x, tr.y - tl.y);
+          const botW = Math.hypot(brPt.x - bl.x, brPt.y - bl.y);
+          const leftH = Math.hypot(bl.x - tl.x, bl.y - tl.y);
+          const rightH = Math.hypot(brPt.x - tr.x, brPt.y - tr.y);
+          const avgW = (topW + botW) / 2;
+          const avgH = (leftH + rightH) / 2;
+          if (avgW < w * 0.22 || avgH < h * 0.22) return null;
+          const aspect = avgW / avgH;
+          if (aspect < 0.42 || aspect > 1.85) return null;
+
+          // Scale back to preview canvas coordinates
+          const sx = dispW / w, sy = dispH / h;
+          return [
+            { x: Math.round(tl.x * sx), y: Math.round(tl.y * sy) },
+            { x: Math.round(tr.x * sx), y: Math.round(tr.y * sy) },
+            { x: Math.round(brPt.x * sx), y: Math.round(brPt.y * sy) },
+            { x: Math.round(bl.x * sx), y: Math.round(bl.y * sy) }
+          ];
+        } catch {
+          return null;
+        }
+      }
+
+      function rebuildCropWorkingImage(skipAuto = false) {
         if (!cropOrigImg) return;
         const maxDim = 2400;
         const scale = Math.min(maxDim / cropOrigImg.width, maxDim / cropOrigImg.height, 1);
@@ -1882,22 +2038,30 @@
         cropCanvas.width = Math.max(180, Math.round(cw * dispScale));
         cropCanvas.height = Math.max(180, Math.round(ch * dispScale));
 
-        // Initialize 4 corners cleanly around the card area (centered 63:88 rectangle at 80% fit)
-        const targetRatio = 63 / 88;
-        let boxW = cropCanvas.width * 0.78;
-        let boxH = boxW / targetRatio;
-        if (boxH > cropCanvas.height * 0.84) {
-          boxH = cropCanvas.height * 0.84;
-          boxW = boxH * targetRatio;
+        const detected = !skipAuto ? detectCardCorners(work, cropCanvas.width, cropCanvas.height) : null;
+        if (detected) {
+          cropCorners = detected;
+          $('cropAutoStatus').textContent = '✓ 已自動偵測卡片四邊（可直接按拉正，或微調紅點）';
+          $('cropAutoStatus').style.color = '#6ee7b7';
+        } else {
+          const targetRatio = 63 / 88;
+          let boxW = cropCanvas.width * 0.78;
+          let boxH = boxW / targetRatio;
+          if (boxH > cropCanvas.height * 0.84) {
+            boxH = cropCanvas.height * 0.84;
+            boxW = boxH * targetRatio;
+          }
+          const x0 = (cropCanvas.width - boxW) / 2;
+          const y0 = (cropCanvas.height - boxH) / 2;
+          cropCorners = [
+            { x: x0, y: y0 },
+            { x: x0 + boxW, y: y0 },
+            { x: x0 + boxW, y: y0 + boxH },
+            { x: x0, y: y0 + boxH }
+          ];
+          $('cropAutoStatus').textContent = '背景較複雜未能自動鎖邊，請手動拖動紅點對齊四角';
+          $('cropAutoStatus').style.color = '#fcd34d';
         }
-        const x0 = (cropCanvas.width - boxW) / 2;
-        const y0 = (cropCanvas.height - boxH) / 2;
-        cropCorners = [
-          { x: x0, y: y0 },
-          { x: x0 + boxW, y: y0 },
-          { x: x0 + boxW, y: y0 + boxH },
-          { x: x0, y: y0 + boxH }
-        ];
         drawCropCanvas();
       }
 
