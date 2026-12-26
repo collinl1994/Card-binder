@@ -790,8 +790,16 @@
         </div>
       </div>
 
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;">
+        <button id="deleteCardBtn" class="btn-danger">刪除此卡位</button>
         <button id="saveCardBtn" class="btn-primary" style="min-width:120px;">儲存變更</button>
+      </div>
+      <div id="deleteCardConfirmBox" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(225,29,72,0.14);border:1px solid rgba(225,29,72,0.5);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-size:12px;color:#fecdd3;">確定要刪除卡位 <strong id="deleteCardConfirmNo"></strong> 與其正反面圖片？</span>
+        <div style="display:flex;gap:6px;">
+          <button id="cancelDeleteCardBtn" class="btn-secondary" style="height:30px;font-size:12px;">取消</button>
+          <button id="confirmDeleteCardBtn" class="btn-danger" style="height:30px;font-size:12px;background:#e11d48;color:#fff;border-color:#e11d48;">確定刪除</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1867,6 +1875,7 @@
         $('editStatus').value = card.status || 'missing';
         $('editNote').value = card.note || '';
 
+        $('deleteCardConfirmBox').classList.add('hidden');
         renderDetailPreview(card);
         $('cardModal').classList.add('open');
       }
@@ -3233,9 +3242,42 @@
         c.serial = $('editSerial').value.trim();
         c.status = $('editStatus').value;
         c.note = $('editNote').value.trim();
+        $('deleteCardConfirmBox').classList.add('hidden');
         $('cardModal').classList.remove('open');
         persistAndRender();
         showToast('已儲存卡位資料');
+      });
+
+      $('deleteCardBtn').addEventListener('click', () => {
+        const c = getActiveBinder()?.cards.find((x) => x.id === editingCardId);
+        if (!c) return;
+        $('deleteCardConfirmNo').textContent = `#${c.no}`;
+        const box = $('deleteCardConfirmBox');
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      $('cancelDeleteCardBtn').addEventListener('click', () => {
+        $('deleteCardConfirmBox').classList.add('hidden');
+      });
+
+      $('confirmDeleteCardBtn').addEventListener('click', async () => {
+        const binder = getActiveBinder();
+        if (!binder) return;
+        const idx = binder.cards.findIndex((x) => x.id === editingCardId);
+        if (idx < 0) return;
+        const removed = binder.cards[idx];
+        await deleteImageBlob(cardImgKey(removed.id, 'front'));
+        await deleteImageBlob(cardImgKey(removed.id, 'back'));
+        binder.cards.splice(idx, 1);
+        const perSheet = appState.gridMode === 9 ? 9 : 4;
+        const maxSheet = Math.max(0, Math.ceil(binder.cards.length / perSheet) - 1);
+        if (currentSheetIdx > maxSheet) currentSheetIdx = maxSheet;
+        $('deleteCardConfirmBox').classList.add('hidden');
+        $('cardModal').classList.remove('open');
+        await saveMetaToDB(appState);
+        renderAll();
+        showToast(`已刪除卡位 #${removed.no}`);
       });
 
 
@@ -3529,11 +3571,23 @@
             video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 2560 } },
             audio: false
           });
+          const vTrack = liveStream.getVideoTracks && liveStream.getVideoTracks()[0];
+          if (vTrack && typeof vTrack.applyConstraints === 'function') {
+            try {
+              const caps = typeof vTrack.getCapabilities === 'function' ? vTrack.getCapabilities() : {};
+              if (caps && caps.torch) {
+                await vTrack.applyConstraints({ advanced: [{ torch: false }] });
+              }
+            } catch {}
+            try {
+              await vTrack.applyConstraints({ advanced: [{ fillLightMode: 'off' }] });
+            } catch {}
+          }
           $('bulkVideo').srcObject = liveStream;
           $('bulkViewfinder').classList.remove('hidden');
           $('toggleLiveCamBtn').textContent = '關閉即時取景';
           $('toggleLiveCamBtn').classList.add('active');
-          showToast('即時取景已開啟：對準黃框點大紅鈕即可一鍵連拍');
+          showToast('即時取景已開啟（已自動關閉閃光燈）：對準黃框點大紅鈕連拍');
         } catch {
           showToast('無法開啟即時相機（可能未授權），可直接點大紅鈕使用系統相機');
         }
