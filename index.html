@@ -639,6 +639,14 @@
       </div>
       <div class="shelf-toolbar">
         <input id="shelfSearchInput" class="shelf-search" type="search" placeholder="跨卡冊搜尋：彈數、女優名稱或卡號..." />
+        <select id="shelfSortSelect" class="form-select" style="width:auto;min-width:152px;height:38px;" aria-label="排序卡冊">
+          <option value="manual">排序：預設順序</option>
+          <option value="volDesc">彈數編號（新 → 舊）</option>
+          <option value="volAsc">彈數編號（舊 → 新）</option>
+          <option value="dateDesc">發售日期（新 → 舊）</option>
+          <option value="dateAsc">發售日期（舊 → 新）</option>
+          <option value="missingDesc">缺卡數（多 → 少）</option>
+        </select>
         <button id="shelfImportSingleBtn" class="btn-secondary">匯入單本卡冊</button>
       </div>
       <div id="shelfGrid" class="shelf-grid"></div>
@@ -923,9 +931,15 @@
           <input id="nbTitle" class="form-input" placeholder="例：CJ Vol.144 八掛海" />
         </div>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="nbDefaultTalent">預設女優名稱（可留空）</label>
-        <input id="nbDefaultTalent" class="form-input" placeholder="例：八掛海" />
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="nbDefaultTalent">預設女優名稱（可留空）</label>
+          <input id="nbDefaultTalent" class="form-input" placeholder="例：八掛海" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="nbIssueDate">發售日期（選填，排序用）</label>
+          <input id="nbIssueDate" class="form-input" placeholder="例：2025-11-29 或 2025-11" />
+        </div>
       </div>
       <div class="form-row-2">
         <div class="form-group">
@@ -1065,6 +1079,20 @@
         <div style="display:flex;gap:8px;">
           <input id="coverUrlInput" class="form-input" placeholder="https://..." />
           <button id="applyCoverUrlBtn" class="btn-secondary" style="flex-shrink:0;">套用網址</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label class="form-label">4. 卡冊排序資訊（彈數編號 / 發售日）</label>
+        <div class="form-row-2">
+          <input id="coverVolNoInput" class="form-input" type="number" placeholder="彈數編號（留空自動抓標題）" />
+          <input id="coverIssueDateInput" class="form-input" placeholder="發售日 例：2025-11-29" />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button id="searchReleaseDateBtn" class="btn-secondary" style="flex:1;">上網查官方發售日</button>
+          <button id="saveBinderMetaBtn" class="btn-primary" style="flex:1;">儲存編號 / 發售日</button>
         </div>
       </div>
 
@@ -1590,18 +1618,94 @@
       // ============================================================
       // 4. Async Lazy Rendering (Shelf & Active 3x3 Binder Sheet)
       // ============================================================
+      function extractVolumeNumber(binder) {
+        if (binder && binder.volNo !== undefined && binder.volNo !== null && String(binder.volNo).trim() !== '') {
+          const n = parseFloat(binder.volNo);
+          if (!Number.isNaN(n)) return n;
+        }
+        const t = String((binder && binder.title) || '');
+        const patterns = [
+          /vol\.?\s*(\d+)/i,
+          /plus\s*#?\s*(\d+)/i,
+          /#\s*(\d+)/,
+          /第\s*(\d+)\s*彈/,
+          /no\.?\s*(\d+)/i,
+          /(\d+)/
+        ];
+        for (const re of patterns) {
+          const m = t.match(re);
+          if (m) return parseInt(m[1], 10);
+        }
+        return null;
+      }
+
+      function extractIssueDateKey(binder) {
+        const raw = String((binder && binder.issueDate) || '').trim();
+        const tryParse = (str) => {
+          const m = str.match(/(\d{4})[-/.年](\d{1,2})(?:[-/.月](\d{1,2}))?/);
+          if (!m) return '';
+          const y = m[1];
+          const mo = String(parseInt(m[2], 10)).padStart(2, '0');
+          const d = m[3] ? String(parseInt(m[3], 10)).padStart(2, '0') : '00';
+          return `${y}-${mo}-${d}`;
+        };
+        if (raw) {
+          const parsed = tryParse(raw);
+          if (parsed) return parsed;
+          const yOnly = raw.match(/^\d{4}$/);
+          if (yOnly) return `${yOnly[0]}-00-00`;
+        }
+        return tryParse(String((binder && binder.title) || ''));
+      }
+
+      function getSortedBinders(list) {
+        const mode = appState.shelfSort || 'manual';
+        const arr = list.slice();
+        if (mode === 'manual') return arr;
+        const cmpNum = (a, b, desc) => {
+          if (a === null && b === null) return 0;
+          if (a === null) return 1;
+          if (b === null) return -1;
+          return desc ? (b - a) : (a - b);
+        };
+        const cmpStr = (a, b, desc) => {
+          if (!a && !b) return 0;
+          if (!a) return 1;
+          if (!b) return -1;
+          return desc ? b.localeCompare(a) : a.localeCompare(b);
+        };
+        arr.sort((a, b) => {
+          if (mode === 'volDesc' || mode === 'volAsc') {
+            const r = cmpNum(extractVolumeNumber(a), extractVolumeNumber(b), mode === 'volDesc');
+            return r !== 0 ? r : a.title.localeCompare(b.title, undefined, { numeric: true });
+          }
+          if (mode === 'dateDesc' || mode === 'dateAsc') {
+            const r = cmpStr(extractIssueDateKey(a), extractIssueDateKey(b), mode === 'dateDesc');
+            return r !== 0 ? r : cmpNum(extractVolumeNumber(a), extractVolumeNumber(b), mode === 'dateDesc');
+          }
+          if (mode === 'missingDesc') {
+            const ma = a.cards.filter((c) => c.status === 'missing').length;
+            const mb = b.cards.filter((c) => c.status === 'missing').length;
+            return mb - ma;
+          }
+          return 0;
+        });
+        return arr;
+      }
+
       async function renderShelf(ticket) {
         const grid = $('shelfGrid');
+        if ($('shelfSortSelect')) $('shelfSortSelect').value = appState.shelfSort || 'manual';
         const q = shelfSearchQuery.trim().toLowerCase();
         const totalOwnedAll = appState.binders.reduce((s, b) => s + b.cards.filter((c) => c.status === 'owned').length, 0);
         const totalCardsAll = appState.binders.reduce((s, b) => s + b.cards.length, 0);
         $('shelfSummarySub').textContent = `共 ${appState.binders.length} 本卡冊｜已收集 ${totalOwnedAll} / ${totalCardsAll} 張｜點封面翻開 3×3 雙面活頁`;
 
-        const matchedBinders = appState.binders.filter((b) => {
+        const matchedBinders = getSortedBinders(appState.binders.filter((b) => {
           if (!q) return true;
-          if (`${b.brand} ${b.title}`.toLowerCase().includes(q)) return true;
+          if (`${b.brand} ${b.title} ${b.issueDate || ''}`.toLowerCase().includes(q)) return true;
           return b.cards.some((c) => `${c.no} ${c.talent} ${c.serial}`.toLowerCase().includes(q));
-        });
+        }));
 
         grid.innerHTML = '';
         if (!matchedBinders.length) {
@@ -1635,7 +1739,7 @@
             <div class="folder-body">
               <div class="folder-name">${escapeHtml(b.title)}</div>
               <div class="folder-meta">
-                <span>已收 ${owned}/${target}</span>
+                <span>已收 ${owned}/${target}${b.issueDate ? ' · ' + escapeHtml(b.issueDate) : ''}</span>
                 <span style="color:#fda4af;">缺 ${missing}</span>
               </div>
               <div class="progress-track" style="margin:2px 0 0;"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -1673,6 +1777,7 @@
         $('pagerBar').classList.toggle('hidden', isShelf);
         $('shelfToggleBtn').classList.toggle('active', isShelf);
         $('shelfToggleBtn').textContent = isShelf ? '書櫃中' : '回書櫃';
+        $('copyMissingBtn').textContent = isShelf ? '複製全部缺卡' : '複製本冊缺卡';
 
         if (isShelf) {
           await renderShelf(ticket);
@@ -1883,102 +1988,183 @@
       const cropCanvas = $('cropCanvas');
       const cropCtx = cropCanvas.getContext('2d');
 
-      // Fast pure-JS automatic card boundary detector (Sobel barrier + border flood-fill + largest component)
+      // High-accuracy pure-JS card 4-corner detector:
+      // 3x3 Gaussian + RGB-vector Sobel + median-border background model (white & dark safe, drop-shadow tolerant)
+      // + largest component + 4-edge gradient-snapped RANSAC straight-line intersection
       function detectCardCorners(workCanvas, dispW, dispH) {
         try {
-          const maxSide = 220;
-          const s = Math.min(maxSide / workCanvas.width, maxSide / workCanvas.height, 1);
-          const w = Math.max(40, Math.round(workCanvas.width * s));
-          const h = Math.max(40, Math.round(workCanvas.height * s));
+          const maxSide = 320;
+          const scale = Math.min(maxSide / workCanvas.width, maxSide / workCanvas.height, 1);
+          const w = Math.max(48, Math.round(workCanvas.width * scale));
+          const h = Math.max(48, Math.round(workCanvas.height * scale));
           const small = document.createElement('canvas');
           small.width = w; small.height = h;
           const sctx = small.getContext('2d');
           sctx.drawImage(workCanvas, 0, 0, w, h);
-          const data = sctx.getImageData(0, 0, w, h).data;
+          const raw = sctx.getImageData(0, 0, w, h).data;
+          const total = w * h;
 
-          // 1. Grayscale & Sobel edge magnitude
-          const gray = new Float32Array(w * h);
-          for (let i = 0; i < w * h; i++) {
-            const p = i * 4;
-            gray[i] = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+          // 1. 3x3 Gaussian blur on R, G, B to suppress noise & paper texture
+          const sr = new Float32Array(total);
+          const sg = new Float32Array(total);
+          const sb = new Float32Array(total);
+          for (let y = 0; y < h; y++) {
+            const ym = y > 0 ? y - 1 : 0;
+            const yp = y < h - 1 ? y + 1 : h - 1;
+            for (let x = 0; x < w; x++) {
+              const xm = x > 0 ? x - 1 : 0;
+              const xp = x < w - 1 ? x + 1 : w - 1;
+              const i00 = (ym * w + xm) * 4, i01 = (ym * w + x) * 4, i02 = (ym * w + xp) * 4;
+              const i10 = (y * w + xm) * 4,  i11 = (y * w + x) * 4,  i12 = (y * w + xp) * 4;
+              const i20 = (yp * w + xm) * 4, i21 = (yp * w + x) * 4, i22 = (yp * w + xp) * 4;
+              const idx = y * w + x;
+              sr[idx] = (raw[i00] + 2 * raw[i01] + raw[i02] + 2 * raw[i10] + 4 * raw[i11] + 2 * raw[i12] + raw[i20] + 2 * raw[i21] + raw[i22]) * 0.0625;
+              sg[idx] = (raw[i00+1] + 2 * raw[i01+1] + raw[i02+1] + 2 * raw[i10+1] + 4 * raw[i11+1] + 2 * raw[i12+1] + raw[i20+1] + 2 * raw[i21+1] + raw[i22+1]) * 0.0625;
+              sb[idx] = (raw[i00+2] + 2 * raw[i01+2] + raw[i02+2] + 2 * raw[i10+2] + 4 * raw[i11+2] + 2 * raw[i12+2] + raw[i20+2] + 2 * raw[i21+2] + raw[i22+2]) * 0.0625;
+            }
           }
-          const edge = new Uint8Array(w * h);
-          const mag = new Float32Array(w * h);
+
+          // 2. RGB-vector Sobel gradient (catches colored edges even on white paper!)
+          const mag = new Float32Array(total);
+          const gxAbs = new Float32Array(total);
+          const gyAbs = new Float32Array(total);
           let magSum = 0;
           for (let y = 1; y < h - 1; y++) {
             for (let x = 1; x < w - 1; x++) {
               const i = y * w + x;
-              const gx = -gray[i - w - 1] + gray[i - w + 1] - 2 * gray[i - 1] + 2 * gray[i + 1] - gray[i + w - 1] + gray[i + w + 1];
-              const gy = -gray[i - w - 1] - 2 * gray[i - w] - gray[i - w + 1] + gray[i + w - 1] + 2 * gray[i + w] + gray[i + w + 1];
+              const gxr = -sr[i-w-1] + sr[i-w+1] - 2*sr[i-1] + 2*sr[i+1] - sr[i+w-1] + sr[i+w+1];
+              const gyr = -sr[i-w-1] - 2*sr[i-w] - sr[i-w+1] + sr[i+w-1] + 2*sr[i+w] + sr[i+w+1];
+              const gxg = -sg[i-w-1] + sg[i-w+1] - 2*sg[i-1] + 2*sg[i+1] - sg[i+w-1] + sg[i+w+1];
+              const gyg = -sg[i-w-1] - 2*sg[i-w] - sg[i-w+1] + sg[i+w-1] + 2*sg[i+w] + sg[i+w+1];
+              const gxb = -sb[i-w-1] + sb[i-w+1] - 2*sb[i-1] + 2*sb[i+1] - sb[i+w-1] + sb[i+w+1];
+              const gyb = -sb[i-w-1] - 2*sb[i-w] - sb[i-w+1] + sb[i+w-1] + 2*sb[i+w] + sb[i+w+1];
+              const gx = Math.hypot(gxr, gxg, gxb) * 0.577;
+              const gy = Math.hypot(gyr, gyg, gyb) * 0.577;
               const m = Math.hypot(gx, gy);
+              gxAbs[i] = gx;
+              gyAbs[i] = gy;
               mag[i] = m;
               magSum += m;
             }
           }
-          const edgeThresh = Math.max(55, (magSum / (w * h)) * 1.9);
-          for (let i = 0; i < w * h; i++) {
-            if (mag[i] >= edgeThresh) edge[i] = 1;
-          }
-          // Dilate edges by 1px to seal tiny gaps at card perimeter
-          const edgeDil = new Uint8Array(w * h);
-          for (let y = 1; y < h - 1; y++) {
-            for (let x = 1; x < w - 1; x++) {
-              const i = y * w + x;
-              if (edge[i] || edge[i - 1] || edge[i + 1] || edge[i - w] || edge[i + w]) edgeDil[i] = 1;
-            }
-          }
+          const avgMag = magSum / total;
+          const edgeStopThresh = Math.max(42, avgMag * 2.1);
 
-          // 2. Estimate border background color (mean of outer 2px ring)
-          let br = 0, bg = 0, bb = 0, bc = 0;
+          // 3. Robust median background color from outer 4% border ring
+          const bwRing = Math.max(2, Math.round(Math.min(w, h) * 0.04));
+          const rSamples = [], gSamples = [], bSamples = [];
           for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
-              if (x < 2 || x >= w - 2 || y < 2 || y >= h - 2) {
-                const p = (y * w + x) * 4;
-                br += data[p]; bg += data[p + 1]; bb += data[p + 2]; bc++;
+              if (x < bwRing || x >= w - bwRing || y < bwRing || y >= h - bwRing) {
+                const i = y * w + x;
+                rSamples.push(sr[i]); gSamples.push(sg[i]); bSamples.push(sb[i]);
               }
             }
           }
-          br /= bc; bg /= bc; bb /= bc;
+          rSamples.sort((a, b) => a - b);
+          gSamples.sort((a, b) => a - b);
+          bSamples.sort((a, b) => a - b);
+          const mid = rSamples.length >> 1;
+          const br = rSamples[mid], bg = gSamples[mid], bb = bSamples[mid];
+          const bgLuma = 0.299 * br + 0.587 * bg + 0.114 * bb;
+          const bgSat = Math.max(br, bg, bb) - Math.min(br, bg, bb);
+          const isWhiteBg = bgLuma > 165 && bgSat < 32;
 
-          // 3. BFS flood-fill background inward from all 4 borders
-          const visited = new Uint8Array(w * h); // 1 = background
-          const queue = new Int32Array(w * h);
+          // 4. Per-pixel color distance to background + border MAD + Otsu threshold
+          const dist = new Float32Array(total);
+          const hist = new Int32Array(256);
+          const borderDists = [];
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = y * w + x;
+              const d = Math.hypot(sr[i] - br, sg[i] - bg, sb[i] - bb);
+              dist[i] = d;
+              const bin = Math.min(255, Math.round(d * 0.58));
+              hist[bin]++;
+              if (x < bwRing || x >= w - bwRing || y < bwRing || y >= h - bwRing) borderDists.push(d);
+            }
+          }
+          borderDists.sort((a, b) => a - b);
+          const bgMad = borderDists[Math.floor(borderDists.length * 0.78)] || 10;
+
+          // Otsu on distance histogram
+          let sumAll = 0;
+          for (let t = 0; t < 256; t++) sumAll += t * hist[t];
+          let sumB = 0, wB = 0, maxVar = -1, bestBin = 24;
+          for (let t = 0; t < 256; t++) {
+            wB += hist[t];
+            if (wB === 0) continue;
+            const wF = total - wB;
+            if (wF === 0) break;
+            sumB += t * hist[t];
+            const mB = sumB / wB;
+            const mF = (sumAll - sumB) / wF;
+            const v = wB * wF * (mB - mF) * (mB - mF);
+            if (v > maxVar) { maxVar = v; bestBin = t; }
+          }
+          const otsuDist = bestBin / 0.58;
+          const bgThresh = Math.max(20, Math.min(95, Math.max(bgMad * 2.1, otsuDist * 0.72)));
+
+          // 5. Border-seeded BFS flood-fill (absorbing soft neutral drop-shadows on white background)
+          const visited = new Uint8Array(total);
+          const queue = new Int32Array(total);
           let qh = 0, qt = 0;
-          const tryPush = (idx) => {
+          const pushBg = (idx) => {
             if (visited[idx]) return;
             visited[idx] = 1;
             queue[qt++] = idx;
           };
-          for (let x = 0; x < w; x++) { tryPush(x); tryPush((h - 1) * w + x); }
-          for (let y = 1; y < h - 1; y++) { tryPush(y * w); tryPush(y * w + (w - 1)); }
+          for (let x = 0; x < w; x++) { pushBg(x); pushBg((h - 1) * w + x); }
+          for (let y = 1; y < h - 1; y++) { pushBg(y * w); pushBg(y * w + (w - 1)); }
 
-          const dirs = [-1, 1, -w, w];
           while (qh < qt) {
             const cur = queue[qh++];
             const cx = cur % w, cy = (cur - cx) / w;
-            const cp = cur * 4;
-            const cr = data[cp], cg = data[cp + 1], cb = data[cp + 2];
+            const cr = sr[cur], cg = sg[cur], cb = sb[cur];
             for (let d = 0; d < 4; d++) {
               const nx = cx + (d === 0 ? -1 : d === 1 ? 1 : 0);
               const ny = cy + (d === 2 ? -1 : d === 3 ? 1 : 0);
               if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
               const ni = ny * w + nx;
-              if (visited[ni] || edgeDil[ni]) continue;
-              const np = ni * 4;
-              const localDiff = Math.abs(data[np] - cr) + Math.abs(data[np + 1] - cg) + Math.abs(data[np + 2] - cb);
-              const globalDiff = Math.abs(data[np] - br) + Math.abs(data[np + 1] - bg) + Math.abs(data[np + 2] - bb);
-              if (localDiff < 28 && globalDiff < 115) {
+              if (visited[ni]) continue;
+              if (mag[ni] >= edgeStopThresh) continue;
+              const localDiff = Math.hypot(sr[ni] - cr, sg[ni] - cg, sb[ni] - cb);
+              const gDist = dist[ni];
+              let isBgPixel = (gDist < bgThresh && localDiff < 24);
+              if (!isBgPixel && isWhiteBg) {
+                const sat = Math.max(sr[ni], sg[ni], sb[ni]) - Math.min(sr[ni], sg[ni], sb[ni]);
+                const lum = 0.299 * sr[ni] + 0.587 * sg[ni] + 0.114 * sb[ni];
+                // Soft neutral shadow on white desk: low chroma, low edge gradient, smooth transition
+                if (sat < 22 && lum > 110 && gDist < Math.max(bgThresh, 76) && mag[ni] < edgeStopThresh * 0.72 && localDiff < 18) {
+                  isBgPixel = true;
+                }
+              }
+              if (isBgPixel) {
                 visited[ni] = 1;
                 queue[qt++] = ni;
               }
             }
           }
 
-          // 4. Find largest connected foreground component (the card)
-          const comp = new Int32Array(w * h);
+          // 6. 3x3 majority clean + find largest connected foreground component
+          const fg = new Uint8Array(total);
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = y * w + x;
+              let cnt = 0;
+              for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                  if (!visited[i + dy * w + dx]) cnt++;
+                }
+              }
+              if (cnt >= 5) fg[i] = 1;
+            }
+          }
+
+          const comp = new Int32Array(total);
           let bestId = 0, bestCount = 0, curId = 0;
-          for (let i = 0; i < w * h; i++) {
-            if (visited[i] || comp[i]) continue;
+          for (let i = 0; i < total; i++) {
+            if (!fg[i] || comp[i]) continue;
             curId++;
             let count = 0, q2h = 0, q2t = 0;
             comp[i] = curId;
@@ -1987,51 +2173,187 @@
               const c = queue[q2h++];
               count++;
               const cx = c % w, cy = (c - cx) / w;
-              if (cx > 0 && !visited[c - 1] && !comp[c - 1]) { comp[c - 1] = curId; queue[q2t++] = c - 1; }
-              if (cx < w - 1 && !visited[c + 1] && !comp[c + 1]) { comp[c + 1] = curId; queue[q2t++] = c + 1; }
-              if (cy > 0 && !visited[c - w] && !comp[c - w]) { comp[c - w] = curId; queue[q2t++] = c - w; }
-              if (cy < h - 1 && !visited[c + w] && !comp[c + w]) { comp[c + w] = curId; queue[q2t++] = c + w; }
+              if (cx > 0 && fg[c - 1] && !comp[c - 1]) { comp[c - 1] = curId; queue[q2t++] = c - 1; }
+              if (cx < w - 1 && fg[c + 1] && !comp[c + 1]) { comp[c + 1] = curId; queue[q2t++] = c + 1; }
+              if (cy > 0 && fg[c - w] && !comp[c - w]) { comp[c - w] = curId; queue[q2t++] = c - w; }
+              if (cy < h - 1 && fg[c + w] && !comp[c + w]) { comp[c + w] = curId; queue[q2t++] = c + w; }
             }
             if (count > bestCount) { bestCount = count; bestId = curId; }
           }
 
-          const areaRatio = bestCount / (w * h);
-          if (bestId === 0 || areaRatio < 0.14 || areaRatio > 0.94) return null;
+          const areaRatio = bestCount / total;
+          if (bestId === 0 || areaRatio < 0.08 || areaRatio > 0.96) return null;
 
-          // 5. Extract 4 extreme corners of the card component
-          let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
-          let tl = null, brPt = null, bl = null, tr = null;
+          // Bounding box of largest component
+          let minX = w, maxX = 0, minY = h, maxY = 0;
           for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
-              if (comp[y * w + x] !== bestId) continue;
-              const sum = x + y;
-              const diff = x - y;
-              if (sum < minSum) { minSum = sum; tl = { x, y }; }
-              if (sum > maxSum) { maxSum = sum; brPt = { x, y }; }
-              if (diff > maxDiff) { maxDiff = diff; tr = { x, y }; }
-              if (diff < minDiff) { minDiff = diff; bl = { x, y }; }
+              if (comp[y * w + x] === bestId) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          const boxW = maxX - minX, boxH = maxY - minY;
+          if (boxW < 24 || boxH < 24) return null;
+
+          // 7. Sample middle 68% of each of the 4 straight card sides & snap to strongest physical Sobel edge
+          const xStart = Math.round(minX + boxW * 0.16);
+          const xEnd = Math.round(maxX - boxW * 0.16);
+          const yStart = Math.round(minY + boxH * 0.16);
+          const yEnd = Math.round(maxY - boxH * 0.16);
+
+          const topPts = [], botPts = [], leftPts = [], rightPts = [];
+          const snapR = 5;
+
+          for (let x = xStart; x <= xEnd; x++) {
+            let fy = -1, ly = -1;
+            for (let y = minY; y <= maxY; y++) { if (comp[y * w + x] === bestId) { fy = y; break; } }
+            for (let y = maxY; y >= minY; y--) { if (comp[y * w + x] === bestId) { ly = y; break; } }
+            if (fy >= 0 && ly > fy + 16) {
+              let bestTopY = fy, bestTopM = -1;
+              for (let yy = Math.max(1, fy - snapR); yy <= Math.min(h - 2, fy + snapR); yy++) {
+                const score = gyAbs[yy * w + x] * 1.2 + mag[yy * w + x] * 0.3;
+                if (score > bestTopM) { bestTopM = score; bestTopY = yy; }
+              }
+              topPts.push({ u: x, v: bestTopM > 20 ? bestTopY : fy });
+
+              let bestBotY = ly, bestBotM = -1;
+              for (let yy = Math.max(1, ly - snapR); yy <= Math.min(h - 2, ly + snapR); yy++) {
+                const score = gyAbs[yy * w + x] * 1.2 + mag[yy * w + x] * 0.3;
+                if (score > bestBotM) { bestBotM = score; bestBotY = yy; }
+              }
+              botPts.push({ u: x, v: bestBotM > 20 ? bestBotY : ly });
+            }
+          }
+
+          for (let y = yStart; y <= yEnd; y++) {
+            let fx = -1, lx = -1;
+            for (let x = minX; x <= maxX; x++) { if (comp[y * w + x] === bestId) { fx = x; break; } }
+            for (let x = maxX; x >= minX; x--) { if (comp[y * w + x] === bestId) { lx = x; break; } }
+            if (fx >= 0 && lx > fx + 16) {
+              let bestLeftX = fx, bestLeftM = -1;
+              for (let xx = Math.max(1, fx - snapR); xx <= Math.min(w - 2, fx + snapR); xx++) {
+                const score = gxAbs[y * w + xx] * 1.2 + mag[y * w + xx] * 0.3;
+                if (score > bestLeftM) { bestLeftM = score; bestLeftX = xx; }
+              }
+              leftPts.push({ u: y, v: bestLeftM > 20 ? bestLeftX : fx });
+
+              let bestRightX = lx, bestRightM = -1;
+              for (let xx = Math.max(1, lx - snapR); xx <= Math.min(w - 2, lx + snapR); xx++) {
+                const score = gxAbs[y * w + xx] * 1.2 + mag[y * w + xx] * 0.3;
+                if (score > bestRightM) { bestRightM = score; bestRightX = xx; }
+              }
+              rightPts.push({ u: y, v: bestRightM > 20 ? bestRightX : lx });
+            }
+          }
+
+          // Deterministic RANSAC line fit for v = a*u + b
+          const fitLineRansac = (pts) => {
+            if (pts.length < 6) return null;
+            const n = pts.length;
+            const step = Math.max(1, Math.floor(n / 14));
+            let bestInliers = [];
+            const tol = 2.2;
+            for (let i = 0; i < n; i += step) {
+              for (let j = i + Math.max(2, Math.floor(n * 0.25)); j < n; j += step) {
+                const du = pts[j].u - pts[i].u;
+                if (Math.abs(du) < 4) continue;
+                const a = (pts[j].v - pts[i].v) / du;
+                if (Math.abs(a) > 0.75) continue; // card edge shouldn't be >37deg tilted in normal scan
+                const b = pts[i].v - a * pts[i].u;
+                const invNorm = 1 / Math.hypot(a, 1);
+                const inliers = [];
+                for (let k = 0; k < n; k++) {
+                  const err = Math.abs(a * pts[k].u - pts[k].v + b) * invNorm;
+                  if (err <= tol) inliers.push(pts[k]);
+                }
+                if (inliers.length > bestInliers.length) bestInliers = inliers;
+              }
+            }
+            if (bestInliers.length < Math.max(5, n * 0.35)) return null;
+            // Least-squares refit on all inliers
+            let su = 0, sv = 0, suu = 0, suv = 0;
+            for (const p of bestInliers) { su += p.u; sv += p.v; suu += p.u * p.u; suv += p.u * p.v; }
+            const m = bestInliers.length;
+            const denom = m * suu - su * su;
+            if (Math.abs(denom) < 1e-6) return null;
+            const a = (m * suv - su * sv) / denom;
+            const b = (sv - a * su) / m;
+            return { a, b };
+          };
+
+          const topLine = fitLineRansac(topPts);
+          const botLine = fitLineRansac(botPts);
+          const leftLine = fitLineRansac(leftPts);
+          const rightLine = fitLineRansac(rightPts);
+
+          const intersectHV = (hLine, vLine) => {
+            if (!hLine || !vLine) return null;
+            const denom = 1 - hLine.a * vLine.a;
+            if (Math.abs(denom) < 0.15) return null;
+            const x = (vLine.a * hLine.b + vLine.b) / denom;
+            const y = hLine.a * x + hLine.b;
+            return { x, y };
+          };
+
+          let tl = intersectHV(topLine, leftLine);
+          let tr = intersectHV(topLine, rightLine);
+          let brPt = intersectHV(botLine, rightLine);
+          let bl = intersectHV(botLine, leftLine);
+
+          // Fallback to component extreme corners if any line fit failed
+          if (!tl || !tr || !brPt || !bl) {
+            let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
+            for (let y = minY; y <= maxY; y++) {
+              for (let x = minX; x <= maxX; x++) {
+                if (comp[y * w + x] !== bestId) continue;
+                const sum = x + y, diff = x - y;
+                if (sum < minSum) { minSum = sum; tl = { x, y }; }
+                if (sum > maxSum) { maxSum = sum; brPt = { x, y }; }
+                if (diff > maxDiff) { maxDiff = diff; tr = { x, y }; }
+                if (diff < minDiff) { minDiff = diff; bl = { x, y }; }
+              }
             }
           }
           if (!tl || !tr || !brPt || !bl) return null;
 
-          // Sanity check quad width/height & convexity
+          // Clamp gently inside image frame
+          const clampPt = (p) => ({
+            x: Math.max(1, Math.min(w - 2, p.x)),
+            y: Math.max(1, Math.min(h - 2, p.y))
+          });
+          tl = clampPt(tl); tr = clampPt(tr); brPt = clampPt(brPt); bl = clampPt(bl);
+
+          // Sanity check: quad geometry & aspect ratio
           const topW = Math.hypot(tr.x - tl.x, tr.y - tl.y);
           const botW = Math.hypot(brPt.x - bl.x, brPt.y - bl.y);
           const leftH = Math.hypot(bl.x - tl.x, bl.y - tl.y);
           const rightH = Math.hypot(brPt.x - tr.x, brPt.y - tr.y);
           const avgW = (topW + botW) / 2;
           const avgH = (leftH + rightH) / 2;
-          if (avgW < w * 0.22 || avgH < h * 0.22) return null;
-          const aspect = avgW / avgH;
-          if (aspect < 0.42 || aspect > 1.85) return null;
+          if (avgW < w * 0.2 || avgH < h * 0.2) return null;
+          const ar = avgW / avgH;
+          if (ar < 0.42 || ar > 2.3) return null;
 
-          // Scale back to preview canvas coordinates
+          // Convexity check
+          const pts = [tl, tr, brPt, bl];
+          let posCross = 0, negCross = 0;
+          for (let i = 0; i < 4; i++) {
+            const p0 = pts[i], p1 = pts[(i + 1) % 4], p2 = pts[(i + 2) % 4];
+            const cross = (p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x);
+            if (cross > 0) posCross++; else if (cross < 0) negCross++;
+          }
+          if (posCross > 0 && negCross > 0) return null;
+
           const sx = dispW / w, sy = dispH / h;
           return [
-            { x: Math.round(tl.x * sx), y: Math.round(tl.y * sy) },
-            { x: Math.round(tr.x * sx), y: Math.round(tr.y * sy) },
-            { x: Math.round(brPt.x * sx), y: Math.round(brPt.y * sy) },
-            { x: Math.round(bl.x * sx), y: Math.round(bl.y * sy) }
+            { x: tl.x * sx, y: tl.y * sy },
+            { x: tr.x * sx, y: tr.y * sy },
+            { x: brPt.x * sx, y: brPt.y * sy },
+            { x: bl.x * sx, y: bl.y * sy }
           ];
         } catch {
           return null;
@@ -2750,6 +3072,8 @@
         $('coverSearchQuery').value = buildDefaultCoverQuery(binder);
         const raw = binder.hasCover ? await getImageRaw(coverImgKey(binder.id)) : null;
         $('coverUrlInput').value = (typeof raw === 'string' && raw.startsWith('http')) ? raw : '';
+        $('coverVolNoInput').value = (binder.volNo !== undefined && binder.volNo !== null) ? binder.volNo : '';
+        $('coverIssueDateInput').value = binder.issueDate || '';
         await renderCoverPreview(binder);
         $('coverModal').classList.add('open');
       }
@@ -2928,6 +3252,7 @@
         renderAll();
       });
       $('shelfSearchInput').addEventListener('input', (e) => { shelfSearchQuery = e.target.value; renderAll(); });
+      $('shelfSortSelect').addEventListener('change', (e) => { appState.shelfSort = e.target.value; persistAndRender(); });
       $('shelfNewBinderBtn').addEventListener('click', () => $('newBinderModal').classList.add('open'));
       $('shelfImportSingleBtn').addEventListener('click', () => {
         $('singleBinderFileInput').value = '';
@@ -3100,6 +3425,32 @@
       });
 
       $('copyMissingBtn').addEventListener('click', () => {
+        if (viewMode === 'shelf') {
+          const sorted = getSortedBinders(appState.binders);
+          const blocks = [];
+          let totalMissing = 0;
+          for (const b of sorted) {
+            const missing = b.cards.filter((c) => c.status === 'missing');
+            if (!missing.length) continue;
+            totalMissing += missing.length;
+            const bySec = {};
+            for (const c of missing) {
+              const sec = c.section || 'Regular';
+              if (!bySec[sec]) bySec[sec] = [];
+              bySec[sec].push(`#${c.no}`);
+            }
+            const secLines = Object.keys(bySec).map((sec) => `${sec} (${bySec[sec].length}): ${bySec[sec].join(', ')}`);
+            const dateTag = b.issueDate ? ` [${b.issueDate}]` : '';
+            blocks.push(`■ ${b.title}${dateTag}（缺 ${missing.length} 張）\n${secLines.join('\n')}`);
+          }
+          if (!blocks.length) { showToast('目前所有卡冊都沒有缺卡'); return; }
+          const text = `【全部卡冊缺卡總清單】（共 ${blocks.length} 本缺卡，總計 ${totalMissing} 張）\n\n` + blocks.join('\n\n');
+          const msg = `已複製全部 ${blocks.length} 本卡冊缺卡總清單（共 ${totalMissing} 張）`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, totalMissing, msg));
+          } else { fallbackCopy(text, totalMissing, msg); }
+          return;
+        }
         const binder = getActiveBinder();
         if (!binder) return;
         const missing = binder.cards.filter((c) => c.status === 'missing');
@@ -3111,10 +3462,10 @@
         } else { fallbackCopy(text, missing.length); }
       });
 
-      function fallbackCopy(text, count) {
+      function fallbackCopy(text, count, customMsg) {
         const ta = document.createElement('textarea');
         ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); showToast(`已複製 ${count} 張缺卡清單`); } catch { showToast('無法自動複製'); }
+        try { document.execCommand('copy'); showToast(customMsg || `已複製 ${count} 張缺卡清單`); } catch { showToast('無法自動複製'); }
         document.body.removeChild(ta);
       }
 
@@ -3300,11 +3651,13 @@
         for (let i = 1; i <= spCount; i++) {
           cards.push({ id: 'c_' + Date.now() + '_sp_' + i, no: 'SP' + String(i).padStart(2, '0'), section: 'Special', talent, serial: '', status: 'missing', note: '', hasFront: false, hasBack: false });
         }
+        const issueDate = $('nbIssueDate').value.trim();
         const id = 'b_' + Date.now();
-        appState.binders.push({ id, brand, title, hasCover: false, cards });
+        appState.binders.push({ id, brand, title, issueDate, hasCover: false, cards });
         appState.activeBinderId = id;
         currentSheetIdx = 0; currentSide = 'front'; viewMode = 'binder';
         $('nbTitle').value = '';
+        $('nbIssueDate').value = '';
         $('newBinderModal').classList.remove('open');
         persistAndRender();
         showToast(`已建立「${title}」（共 ${cards.length} 格）`);
@@ -3354,6 +3707,22 @@
       // Cover modal listeners
       $('closeCoverModalBtn').addEventListener('click', () => $('coverModal').classList.remove('open'));
       $('doneCoverBtn').addEventListener('click', () => $('coverModal').classList.remove('open'));
+      $('searchReleaseDateBtn').addEventListener('click', () => {
+        const binder = appState.binders.find((b) => b.id === editingCoverBinderId) || getActiveBinder();
+        if (!binder) return;
+        const brandText = binder.brand === 'CJ' ? 'CJ SEXY CARD SERIES' : (binder.brand === 'JH' ? 'Juicy Honey' : '');
+        const q = `${brandText} ${binder.title} 発売日`.trim();
+        window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+      });
+      $('saveBinderMetaBtn').addEventListener('click', () => {
+        const binder = appState.binders.find((b) => b.id === editingCoverBinderId) || getActiveBinder();
+        if (!binder) return;
+        const vRaw = $('coverVolNoInput').value.trim();
+        binder.volNo = vRaw === '' ? '' : Number(vRaw);
+        binder.issueDate = $('coverIssueDateInput').value.trim();
+        persistAndRender();
+        showToast('已儲存彈數編號與發售日期');
+      });
       $('searchGoogleImgBtn').addEventListener('click', () => {
         const q = $('coverSearchQuery').value.trim();
         if (!q) { showToast('請輸入搜尋關鍵字'); return; }
